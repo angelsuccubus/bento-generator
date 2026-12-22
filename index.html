@@ -716,7 +716,7 @@ html,body{background:var(--band)!important}
 .bx .cell.gohan{background:radial-gradient(circle,rgba(29,25,34,.13) 0 1px,transparent 1.4px) 0 0/9px 9px,var(--k)}
 .bxn{font-size:13.5px!important}
 .lids{display:flex;gap:14px;justify-content:center;align-items:flex-end;margin-bottom:4px}
-.lids button{border:0;background:none;padding:0;min-height:44px;display:grid;gap:3px;justify-items:center;clip-path:none;flex:none}
+.lids :is(button,.lb){border:0;background:none;padding:0;min-height:44px;display:grid;gap:3px;justify-items:center;clip-path:none;flex:none}
 .lids small{font-size:10.5px;color:var(--sub);font-weight:400}
 .lids i{font-style:normal;display:block}
 .lid{width:104px;height:72px;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(29,25,34,.3),0 3px 0 rgba(29,25,34,.28);display:grid!important;align-items:center;overflow:hidden}
@@ -728,8 +728,6 @@ html,body{background:var(--band)!important}
 .wr.kin{width:84px;height:88px}
 .wr.kin .wb{inset:0;border-radius:0;box-shadow:none;clip-path:path("M20 9Q25 3 31 7Q36 2 42 6Q48 2 53 7Q59 3 64 9C65 16 59 21 56 27C73 35 82 52 79 69Q76 85 60 85L24 85Q8 85 5 69C2 52 11 35 28 27C25 21 19 16 20 9Z")}
 .wr.kin svg{position:absolute;inset:0;width:84px;height:88px}
-.wr .hd{position:absolute;left:22px;right:22px;top:-4px;height:18px;border:4px solid var(--sub);border-bottom:0;border-radius:14px 14px 0 0}
-.wr.bag .wb{border-radius:5px 5px 12px 12px;inset:14px 0 0}
 .it .cat.c-d{font-size:10px}
 .edtx{white-space:pre-wrap;font-size:13px;margin:0 0 12px;background:var(--soft2);padding:10px 12px}
 #dbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
@@ -759,13 +757,86 @@ html,body{background:var(--band)!important}
 .lids small{line-height:1.35}
 .lids .dk1{max-width:92px}
 .lids small b{display:block;color:var(--ink);font-size:11px}
-.lids{align-items:flex-start}.lids button{align-content:start}
-.lids button>i,.lids button>svg{align-self:end}
+.lids{align-items:flex-start}.lids :is(button,.lb){align-content:start}
+.lids :is(button,.lb)>i,.lids :is(button,.lb)>svg{align-self:end}
 .ptb{display:block;width:40px;height:88px}
-.lids button{grid-template-rows:88px auto}
+.lids :is(button,.lb){grid-template-rows:88px auto}
 :root[data-mode=dark] .flk,:root[data-mode=dark] .ptb{filter:drop-shadow(0 0 .8px rgba(255,255,255,.75))}
 @media(max-width:350px){.top h1{font-size:17px}.panel .sg button{font-size:11px;padding:3px 5px!important}}
 @media(max-width:350px){.top h1{font-size:16px}.gls{grid-template-columns:1fr 1fr!important}}
+.dg{margin:2px 0 4px;font-size:11px;color:var(--sub)}
+.bamboo{background:radial-gradient(ellipse 5px 2px at 30% 40%,rgba(140,98,48,.35) 98%,transparent) 0 0/37px 23px,radial-gradient(ellipse 3px 1.5px at 70% 65%,rgba(140,98,48,.3) 98%,transparent) 0 0/29px 31px,repeating-linear-gradient(94deg,rgba(150,112,58,.2) 0 1px,transparent 1px 7px),linear-gradient(100deg,#ecd9a8,#d9bf86)!important}
+.wood{background:repeating-linear-gradient(1.5deg,rgba(160,104,52,.2) 0 1px,transparent 1px 6px,rgba(160,104,52,.11) 6px 7.5px,transparent 7.5px 13px),linear-gradient(100deg,#efcfa0,#dcb27c)!important}
+.lid.ov .band{width:15px;height:100%;justify-self:center;box-shadow:0 0 0 1px rgba(29,25,34,.22),2px 0 3px rgba(29,25,34,.2)}
+.weave{background:repeating-linear-gradient(90deg,rgba(110,68,28,.28) 0 1.5px,transparent 1.5px 9px),repeating-linear-gradient(0deg,rgba(110,68,28,.22) 0 1.5px,rgba(255,240,210,.25) 1.5px 4px,transparent 4px 7px),linear-gradient(#dcb27a,#c4935a)!important}
+.lid.bk{position:relative;height:58px;overflow:visible;border-radius:6px 6px 20px 20px;align-items:start}
+.lid.bk::before{content:"";position:absolute;left:20px;right:20px;top:-30px;height:34px;border:6px solid #b8854c;border-bottom:0;border-radius:40px 40px 0 0;z-index:-1}
+.lids .lb,.lids button{isolation:isolate}
+.lid.bk .band{height:24px;width:112px;margin:-5px 0 0 -4px;clip-path:path("M4 0H108Q112 0 112 4V14A7 8.5 0 0 1 98 14A7 8.5 0 0 1 84 14A7 8.5 0 0 1 70 14A7 8.5 0 0 1 56 14A7 8.5 0 0 1 42 14A7 8.5 0 0 1 28 14A7 8.5 0 0 1 14 14A7 8.5 0 0 1 0 14V4Q0 0 4 0Z")}
+.lid.bk{filter:drop-shadow(0 0 .7px rgba(29,25,34,.75)) drop-shadow(0 0 .4px rgba(29,25,34,.6))}
+.lid.tp .band{height:15px}
+.bxn>span{word-break:auto-phrase;text-wrap:balance}.nw{white-space:nowrap}
+/* 白い柄でも背景に溶けないように、ふちをはっきり */
+.lid,.wb,.flb{box-shadow:inset 0 0 0 1.5px rgba(29,25,34,.42)}
+.lid{box-shadow:inset 0 0 0 1.5px rgba(29,25,34,.42),0 3px 0 rgba(29,25,34,.28)}
+.flb{box-shadow:inset 0 0 0 1.5px rgba(29,25,34,.42),inset 7px 0 0 -2px rgba(255,255,255,.35)}
+.wr.kin .wb{box-shadow:none}
+.tier{box-shadow:inset 0 0 0 1.5px rgba(29,25,34,.38)}
+.sw{box-shadow:inset 0 0 0 1px rgba(29,25,34,.4)}
+.lids{background:var(--soft2);padding:14px 0 10px;margin-top:8px}
+.lid.tp .band{box-shadow:inset 1.5px 0 0 rgba(29,25,34,.42),inset -1.5px 0 0 rgba(29,25,34,.42)}
+.lid.ov .band{box-shadow:0 0 0 1px rgba(29,25,34,.25),inset 0 1.5px 0 rgba(29,25,34,.42),inset 0 -1.5px 0 rgba(29,25,34,.42)}
+@media(max-width:374px){.lids{gap:10px;zoom:.92}}@media(max-width:340px){.lids{gap:8px;zoom:.78}}
+.wr:is(.bag,.tote){width:84px;height:88px}
+.wr:is(.bag,.tote) .wb{inset:0;border-radius:0;box-shadow:none}
+.wr:is(.bag,.tote) svg{position:absolute;inset:0;width:84px;height:88px}
+.wr.bag .wb{clip-path:path("M11 31H73Q77.500 31 78 36L81 75Q81.500 85 72 85H12Q2.500 85 3 75L6 36Q6.500 31 11 31Z")}
+.wr.tote .wb{clip-path:path("M7 29H77L72.500 79Q72 85 66 85H18Q12 85 11.500 79Z")}
+.wr.clo .wb{border-radius:3px}
+
+/* ===== 使いやすさの調整 ===== */
+.taph{margin:8px 0 6px!important;font-size:11.5px;color:var(--sub);text-align:center}
+.again{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.again button{min-height:42px;padding:4px 6px;font-size:12.5px}
+.panel .prow label{font:inherit}
+.items .it,.items .lk{min-height:42px}
+.items .lk{width:44px}
+.miss{margin:0 0 10px}
+.toast{bottom:auto!important;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-16px)}
+.toast.on{transform:translate(-50%,0)}
+.miss{font-size:12px}.miss button{min-height:36px;padding:3px 10px;font-size:12px}
+
+.lids button:active{transform:scale(.96)}
+.tier.cup{flex:0 1 58%;min-height:0;border-radius:36px;padding:9px}
+.tier.cup .cell{flex:1 1 0;min-height:44px;border-radius:27px;font-size:11.5px;padding:4px 12px}
+.tier.cup small{display:block;font-size:9.5px;font-weight:400;line-height:1.3;opacity:.75}
+
+/* 絵の名前をボタンらしく。えんぴつは絵にかぶせず、名前の横に */
+.lids{gap:10px}
+.lids small{margin-top:5px}
+.lids small u{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.lids button small u{padding:2px 7px 2px 5px;border:1px solid var(--frame);border-radius:99px;background:var(--card);color:var(--ink);font-weight:700}
+.lids button small u::before{content:"";width:10px;height:10px;margin-right:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20l1.200-5L16 4.200a2.400 2.400 0 0 1 3.800 3.800L9 18.800z' fill='none' stroke='%23ff2d95' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.lids small b{margin-top:2px}
+.lids .dk1{max-width:96px}
+/* 設定の高さを全部30pxに（プルダウン・選択ボタン・入力欄） */
+.panel .zsel{appearance:none;-webkit-appearance:none;height:38.5px;min-height:0!important;padding:0 32px 0 12px;line-height:1.2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='%23ff2d95' stroke-width='3.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 10px center/13px no-repeat var(--card)}
+.panel .sg{height:30px;box-sizing:border-box}
+.panel .sg button{min-height:0!important;height:100%;padding:0 8px!important}
+.rqw{height:30px;overflow:visible}
+.rqw .rq{width:125%;height:37.5px;min-height:0!important;padding:0 12px;font-size:16px;transform:scale(.8);transform-origin:0 0}
+.rqw{overflow:hidden}
+.rqw .rq:focus-visible{outline-offset:-3px}
+.panel .zsel{max-width:128%}
+@media(max-width:350px){.panel .sg button{padding:0 4px!important;font-size:11px}.again button{font-size:11.5px;padding:4px 2px}.panel .prow{padding-inline:8px}}
+.rqw{border:1.5px solid var(--frame);border-radius:3px;background:var(--card);box-sizing:border-box}
+.rqw .rq{border:0;height:33.75px;background:none}
+.rqw .rq:focus-visible{outline:0}
+.rqw:focus-within{outline:3px solid var(--cy);outline-offset:0}
+/* 名前〜中身がスクショ1枚に収まる並び */
+.bxw .taph{margin:12px 0 8px}
+.again{margin:0 0 14px}
+.sw.dr{border-radius:50%}
 </style>
 <script>
 {
@@ -785,68 +856,110 @@ const VOLS=[['light','少食'],['','ふつう'],['heavy','食べ盛り'],['group
 const BOXES={
  ichi:{n:'一段弁当箱',r:['rice','taki','omu','men'],w:[3,3,1],c:'#e8408f',t:[['wide','rmsg']]},
  nidan:{n:'二段弁当箱',r:['rice','taki'],w:[1,4,4],c:'#2a2733',t:[['wide','msg'],['half','r']]},
- wappa:{n:'曲げわっぱ',r:['rice','taki'],w:[3,3,1],nat:1,k:'のバンドを留めた',c:'#b98149',t:[['o','rmsg']]},
+ wappa:{n:'曲げわっぱ',r:['rice','taki'],w:[3,3,1],nat:1,lb:'曲げわっぱ',k:'のバンドを留めた',wood:1,c:'#e3bd8a',t:[['o','rmsg']]},
  don:{n:'丼型弁当箱',r:['don','men','omu'],w:[.5,1.5,3],c:'#2a2733',t:[['r big','r'],['m','msg']]},
  jar:{n:'保温ランチジャー',r:['rice','taki'],w:[.5,1.5,3],c:'#5b6473',t:[['r','j'],['r','r'],['half','msg']]},
  soup:{n:'スープジャー',r:['oni','pan','sand'],w:[4,1.5,.5],c:'#5b6473',t:[['r big','j'],['m','rmsg']]},
  sand:{n:'サンドイッチケース',r:['sand','pan'],w:[2.5,1.5,.6],c:'#3b9fb0',t:[['wide','rmsg']]},
- take:{n:'竹皮の包み',r:['oni'],w:[1.5,1,1],nat:1,k:'のリボンを結んだ',c:'#9a7b45',t:[['leaf','rmsg']]},
+ take:{n:'竹皮の包み',r:['oni'],w:[1.5,1,1],nat:1,plain:1,c:'#dcc48e',t:[['leaf','rmsg']]},
  pack:{n:'使い捨て容器',r:['rice','taki','don','men','omu','maki'],w:[.5,.5,.7],c:'#6d6a78',t:[['wide','rmsg']]},
  juu:{n:'三段重',g:1,r:['maki','oni','taki'],w:[3],c:'#a3172c',t:[['half','mg'],['half','s'],['half','r']]},
- basket:{n:'ピクニックバスケット',g:1,r:['sand','oni'],w:[3],nat:1,k:'の布を敷いた',c:'#b98149',t:[['wide','r'],['wide','msg']]},
- aud:{n:'オードブル容器',g:1,r:['oni','maki','sand'],w:[2],nat:1,k:'のマスキングテープで飾った',c:'#2a2733',t:[['wide','msg'],['half','r']]},
+ basket:{n:'ピクニックバスケット',g:1,r:['sand','oni'],w:[3],nat:1,lb:'バスケット',k:'の布を敷いた',weave:1,c:'#c99a5f',t:[['wide','r'],['wide','msg']]},
+ aud:{n:'オードブル容器',g:1,r:['oni','maki','sand'],w:[2],nat:1,lb:'オードブル容器',k:'のマスキングテープで飾った',c:'#2a2733',t:[['wide','msg'],['half','r']]},
  gpack:{n:'人数分の使い捨て容器',g:1,r:['rice','taki','oni','maki'],w:[1],c:'#6d6a78',t:[['wide','rmsg']]}
 };
 const boxList=vol=>Object.keys(BOXES).filter(k=>!!BOXES[k].g===(vol==='group'));
 /* ---------- かわいさ（柄・色・包み・飾り） ---------- */
-// 色：n=名前, a=文章での言い方, h=地の色, i=柄の色
+// 色：n=名前, a=文章での言い方, g=グループ, h=地の色, i=チェックや縞の色, m=柄のメインの色, l=柄の明るい色
+//     k=濃い地, r=赤系の地（赤い絵が沈む）, y=黄系の地（黄色い絵が沈む）, b=コウモリの色
+const CGRP=['パステル','はっきり','ベーシック'];
 const DCOL={
- pink:{n:'ピンク',a:'ピンクの',h:'#ffb9d5',i:'#ffffff'},red:{n:'赤',a:'赤い',h:'#e4566a',i:'#ffffff'},cream:{n:'クリーム色',a:'クリーム色の',h:'#fff0cd',i:'#ff8fb3'},yellow:{n:'レモン色',a:'レモン色の',h:'#ffe27c',i:'#ffffff'},
- mint:{n:'ミント',a:'ミントグリーンの',h:'#a9e0cb',i:'#ffffff'},mizu:{n:'水色',a:'水色の',h:'#a8d9f2',i:'#ffffff'},lav:{n:'ラベンダー',a:'ラベンダー色の',h:'#cbb7ee',i:'#ffffff'},white:{n:'白',a:'白い',h:'#fdfbfb',i:'#ff93ba'},navy:{n:'紺',a:'紺色の',h:'#37477a',i:'#ffd3e4'},black:{n:'黒',a:'黒い',h:'#26222f',i:'#ff5fa6'}};
-const FACE=(ears,f,s)=>`${ears}<circle cx="12" cy="14" r="8" fill="${f}" stroke="${s}" stroke-width="1.4"/><circle cx="9" cy="13.500" r="1.200" fill="#4a3540"/><circle cx="15" cy="13.500" r="1.200" fill="#4a3540"/><path d="M10.500 16.500q1.500 1.500 3 0" fill="none" stroke="#4a3540" stroke-width="1.100" stroke-linecap="round"/>`;
-const PETAL=(f,rx,ry,m)=>[0,72,144,216,288].map(d=>`<ellipse cx="12" cy="6.800" rx="${rx}" ry="${ry}" fill="${f}" transform="rotate(${d} 12 12)"/>`).join('')+`<circle cx="12" cy="12" r="2.600" fill="${m}"/>`;
+ pink:{g:0,n:'ピンク',a:'ピンクの',h:'#fac8d6',i:'#ffffff',m:'#e5718f',l:'#ffffff'},cream:{g:0,n:'クリーム色',a:'クリーム色の',h:'#fdf3e1',i:'#f0a9b4',m:'#e08c94',l:'#f6cdbb'},yellow:{g:0,y:1,n:'レモン色',a:'レモン色の',h:'#fdebab',i:'#ffffff',m:'#eda343',l:'#ffffff'},
+ mint:{g:0,n:'ミント',a:'ミントグリーンの',h:'#c2e8da',i:'#ffffff',m:'#4fa78a',l:'#ffffff'},mizu:{g:0,n:'水色',a:'水色の',h:'#c3e2f5',i:'#ffffff',m:'#5796c8',l:'#ffffff'},lav:{g:0,n:'ラベンダー',a:'ラベンダー色の',h:'#dbd1f4',i:'#ffffff',m:'#8b74c9',l:'#ffffff'},
+ vpink:{g:1,k:1,r:1,n:'ビビッドピンク',a:'ビビッドピンクの',h:'#f2328c',i:'#ffffff',m:'#ffc2de',l:'#ffffff',b:'#3a1230'},red:{g:1,k:1,r:1,n:'赤',a:'赤い',h:'#dc2340',i:'#ffffff',m:'#ffc4cc',l:'#ffffff',b:'#3b0f18'},orange:{g:1,k:1,r:1,n:'オレンジ',a:'オレンジ色の',h:'#f7791e',i:'#ffffff',m:'#ffe0b8',l:'#ffffff',b:'#4a2208'},
+ kiiro:{g:1,y:2,n:'黄色',a:'黄色い',h:'#fdca1a',i:'#ffffff',m:'#d9690f',l:'#ffffff'},lime:{g:1,n:'黄緑',a:'黄緑の',h:'#a3d139',i:'#ffffff',m:'#3d7f22',l:'#ffffff'},green:{g:1,k:1,n:'緑',a:'緑の',h:'#199a54',i:'#ffffff',m:'#c4f0d2',l:'#ffffff',b:'#0b3320'},
+ turq:{g:1,k:1,n:'ターコイズ',a:'ターコイズブルーの',h:'#0fb2b8',i:'#ffffff',m:'#c9f6f4',l:'#ffffff',b:'#083b40'},blue:{g:1,k:1,n:'青',a:'青い',h:'#1f62d6',i:'#ffffff',m:'#b9d5ff',l:'#ffffff',b:'#0c1f4d'},purple:{g:1,k:1,n:'紫',a:'紫の',h:'#7a3cc2',i:'#ffffff',m:'#e0c8ff',l:'#ffffff',b:'#25103f'},
+ white:{g:2,n:'白',a:'白い',h:'#ffffff',i:'#f4a6bd',m:'#ea829e',l:'#f8c8d5'},black:{g:2,k:1,n:'黒',a:'黒い',h:'#2b2832',i:'#ffffff',m:'#f283a6',l:'#ffffff',b:'#b49be6'},
+ 
+ navy:{g:2,k:1,n:'紺',a:'紺色の',h:'#2f3f70',i:'#e9ecf8',m:'#f4bccb',l:'#ffffff',b:'#b49be6'}};
 const HEART='M12 20C6 15.500 3 12.500 3 8.800 3 6 5.200 4 7.700 4c1.800 0 3.300 1 4.300 2.600C13 5 14.500 4 16.300 4 18.800 4 21 6 21 8.800c0 3.700-3 6.700-9 11.200z';
-// 柄：n=名前, m=モチーフ, c=似合う色, w=出やすさ, g=絵（iは柄の色）
+// モチーフ（中心が 0,0 で、半径がだいたい10）
+const HP='M0 7.500C-5.500 3.500-8 .4-8-2.700-8-5.500-6-7.300-3.800-7.300-2-7.300-.7-6.300 0-4.800.7-6.300 2-7.300 3.800-7.300 6-7.300 8-5.500 8-2.700 8 .4 5.500 3.500 0 7.500Z';
+const M={
+ berry:q=>`<path d="M0 9.500C-5 6.500-8.200 1.500-7.200-3-6-6 6-6 7.200-3 8.200 1.500 5 6.500 0 9.500Z" fill="${q?"#fff1ef":"#e2506a"}"/><path d="M0-3.500L-6-5.800-2.200-7 0-10.500 2.200-7 6-5.800Z" fill="#6aa877"/><g fill="${q?"#e2506a":"#ffe3b0"}"><ellipse cx="-3.400" cy="0" rx=".7" ry="1.100"/><ellipse cx="3.400" cy="0" rx=".7" ry="1.100"/><ellipse cx="0" cy="1.800" rx=".7" ry="1.100"/><ellipse cx="-1.800" cy="5" rx=".7" ry="1.100"/><ellipse cx="1.800" cy="5" rx=".7" ry="1.100"/></g>`,
+ flower:(f,c)=>[0,72,144,216,288].map(d=>`<ellipse cx="0" cy="-5.200" rx="3.500" ry="4.300" fill="${f}" transform="rotate(${d})"/>`).join('')+`<circle r="2.300" fill="${c}"/>`,
+ sakura:(f,c)=>[0,72,144,216,288].map(d=>`<path d="M0 0C-6-3-7-8.500-1.700-10L0-8.900 1.700-10C7-8.500 6-3 0 0Z" fill="${f}" transform="rotate(${d})"/>`).join('')+`<circle r="1.700" fill="${c}"/>`,
+ petal:f=>`<path d="M0 5C-5 1.500-4.500-4-2-5.500L0-4 2-5.500C4.500-4 5 1.500 0 5Z" fill="${f}"/>`,
+ sprig:f=>`<path d="M-8 3C-3 3 3 0 8-4" fill="none" stroke="${f}" stroke-width="1.300" stroke-linecap="round"/><path d="M-3 2.500C-4-2-1-4 0-4.500 1-2 0 1-3 2.500ZM2 .3C4 3.500 7 3 8 2 6-.5 4-1 2 .3ZM8-4C7-8 9-9.500 10.500-10 11.500-7 10-5 8-4Z" fill="${f}"/>`,
+ leaf:f=>`<path d="M-7 0C-3-5 4-5 7 0 4 4-3 4-7 0Z" fill="${f}"/>`,
+ cat:f=>`<path d="M4.500 8.300C10 9 11.500 4 9 1.500" fill="none" stroke="${f}" stroke-width="2.200" stroke-linecap="round"/><path d="M-5.800 10C-7 4-4.500-1.500 0-1.500S7 4 5.800 10ZM-5-5L-5-11-1.200-8.300H1.200L5-11 5-5C5-2 3-.3 0-.3S-5-2-5-5Z" fill="${f}" stroke="${f}" stroke-width=".8" stroke-linejoin="round"/>`,
+ paw:f=>`<g fill="${f}"><path d="M0 0C3 0 5 3 4.500 5 4 7 1.500 6 0 6S-4 7-4.500 5C-5 3-3 0 0 0Z"/><ellipse cx="-5" cy="-1" rx="1.500" ry="2"/><ellipse cx="-1.900" cy="-3.500" rx="1.500" ry="2"/><ellipse cx="1.900" cy="-3.500" rx="1.500" ry="2"/><ellipse cx="5" cy="-1" rx="1.500" ry="2"/></g>`,
+ bunny:(f,t)=>`<g fill="${f}"><ellipse cx="-2.300" cy="-8" rx="1.700" ry="4.600" transform="rotate(-9 -2.300 -8)"/><ellipse cx="2.300" cy="-8" rx="1.700" ry="4.600" transform="rotate(9 2.300 -8)"/><circle cy="-2" r="4.500"/><ellipse cy="5.200" rx="5.800" ry="5.200"/></g><circle cy="6.800" r="2" fill="${t}"/>`,
+ bear:()=>'<g fill="#c99872"><circle cx="-5.400" cy="-5.200" r="3"/><circle cx="5.400" cy="-5.200" r="3"/><ellipse cy=".5" rx="7.800" ry="7.200"/></g><g fill="#eccfb0"><circle cx="-5.400" cy="-5.200" r="1.400"/><circle cx="5.400" cy="-5.200" r="1.400"/><ellipse cy="3.200" rx="3.300" ry="2.600"/></g><g fill="#5d4033"><circle cx="-3.300" cy="-.6" r=".9"/><circle cx="3.300" cy="-.6" r=".9"/><ellipse cy="2.200" rx="1.200" ry=".9"/></g>',
+ chick:o=>'<path d="M-1.500 7.500V10M1.800 7.500V10" stroke="'+(o?'#e8752a':'#ee9a4d')+'" stroke-width="1.200" stroke-linecap="round"/><path d="M-9-1C-7 0-6.500-1.500-5-3-3.500-6.500 0-7.500 2.500-7 6-6.200 7-3 6.500 0 6.500 5 3.500 8 0 8-5 8-8 4-9-1Z" fill="'+(o===2?'#fff08f':o?'#ffcf3a':'#fcd766')+'"/><path d="M6.300-3.500L9.500-2.300 6.600-1.200Z" fill="'+(o?'#e8752a':'#ee9a4d')+'"/><path d="M-4 1C-3 4.500 1 4.500 2.500 1.500 0 2-2 1.800-4 1Z" fill="'+(o===2?'#f7a823':o?'#f0a51f':'#f2bd43')+'"/><circle cx="3.300" cy="-3.300" r=".9" fill="#5d4033"/>',
+ heart:f=>`<path d="${HP}" fill="${f}"/>`,
+ hline:f=>`<path d="${HP}" fill="none" stroke="${f}" stroke-width="1.700" stroke-linejoin="round"/>`,
+ bow:f=>`<path d="M0-1C-3-6.500-9.500-7.500-10-3.500-10.500.8-4 1 0-1 4 1 10.500.8 10-3.500 9.500-7.500 3-6.500 0-1C-.8 3-3.500 5-6.500 9M0-1C.8 3 3.500 5 6.500 9" fill="none" stroke="${f}" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/><circle cy="-1" r="1.700" fill="${f}"/>`,
+ star:f=>`<path d="M0-8L2.400-2.900 8-2.300 3.900 1.500 5 7 0 4.300-5 7-3.900 1.500-8-2.300-2.400-2.900Z" fill="${f}" stroke="${f}" stroke-width="1.600" stroke-linejoin="round"/>`,
+ spark:f=>`<path d="M0-9C.7-2.300 2.300-.7 9 0 2.300.7.7 2.300 0 9-.7 2.300-2.300.7-9 0-2.300-.7-.7-2.300 0-9Z" fill="${f}"/>`,
+ dot:f=>`<circle r="3" fill="${f}"/>`,
+ rainbow:()=>'<g fill="none" stroke-width="2.300" stroke-linecap="round"><path d="M-9 5A9 9 0 0 1 9 5" stroke="#f49aae"/><path d="M-6.300 5A6.300 6.300 0 0 1 6.300 5" stroke="#fbdc85"/><path d="M-3.600 5A3.600 3.600 0 0 1 3.600 5" stroke="#8ccdbd"/></g>',
+ cloud:f=>`<path d="M-7 5A3.600 3.600 0 0 1-6.500-2 5 5 0 0 1 3-3.500 4.300 4.300 0 0 1 7.500 5Z" fill="${f}"/>`,
+ lemon:o=>'<path d="M-10 .3C-8.500-6 4-8 7.500-2.200 8.300-2 10-1.500 10 0S8.300 2 7.500 2.200C4 8-8 6.500-10 .3Z" fill="'+(o?'#fffbe6':'#f9d44d')+'"/><path d="M-5.500-2C-3-4.300 0-4.500 2.500-3.800" fill="none" stroke="'+(o?'#f6d873':'#fff3b8')+'" stroke-width="1.400" stroke-linecap="round"/>',
+ slice:()=>'<circle r="7.500" fill="#f9d44d"/><circle r="6.200" fill="#fffbe6"/>'+[0,60,120,180,240,300].map(d=>`<path d="M0-1C-2-3-2.400-4.500-1.900-5.200-1-5.700 1-5.700 1.900-5.200 2.400-4.500 2-3 0-1Z" fill="#fbe07a" transform="rotate(${d})"/>`).join(''),
+ bat:f=>`<path d="M0-1.500L-1.500-4.500-2.700-2C-5-4.500-9.500-4.500-12-1-9-1.500-7.500.3-7 2.500-4.500 1-2 1.800 0 5 2 1.800 4.500 1 7 2.500 7.500.3 9-1.500 12-1 9.500-4.500 5-4.500 2.700-2L1.500-4.500Z" fill="${f}"/>`,
+ devil:(f,k)=>`<path d="M-6.800-5.500C-9.500-7-9.500-10.500-8-13-7.200-10.500-5.500-9-3-8ZM6.800-5.500C9.500-7 9.500-10.500 8-13 7.200-10.500 5.500-9 3-8Z" fill="${k}"/><path d="${HP}" fill="${f}"/><path d="M-5.500-3.800C-5.300-5-4.500-5.500-3.500-5.500" fill="none" stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".8"/>`
+};
+// 柄：n=名前, m=モチーフ, c=似合う色, w=出やすさ, t=くり返しの幅, g=[x,y,大きさ,傾き,絵] の並び（x は色）
 const PATS={
- ichigo:{n:'いちご柄',m:'いちご',c:['pink','white','cream','mint','red'],w:1.6,g:()=>'<path d="M12 21C7 18 4 14 5 9.500 6 6.500 18 6.500 19 9.500 20 14 17 18 12 21z" fill="#ef4460" stroke="#fff" stroke-width="1"/><path d="M12 8.500L6.500 6l3.500-.5L12 2.500l2 3 3.500.5z" fill="#58b368"/><g fill="#ffe9a8"><circle cx="9" cy="12" r=".9"/><circle cx="15" cy="12" r=".9"/><circle cx="12" cy="15" r=".9"/></g>'},
- hana:{n:'小花柄',m:'小花',c:['pink','mizu','lav','cream','mint'],w:1.4,g:i=>PETAL(i,3.4,4.2,'#ffcf4d')},
- sakura:{n:'桜柄',m:'桜',c:['white','lav','mizu','navy','cream'],w:.4,g:()=>PETAL('#ff9ec4',3.3,4.800,'#fff')},
- neko:{n:'ねこ柄',m:'ねこ',c:['pink','mizu','cream','lav','yellow'],w:1.5,g:()=>FACE('<path d="M5 12V4.500l5 3.500zM19 12V4.500l-5 3.500z" fill="#fff" stroke="#8b6a78" stroke-width="1.400" stroke-linejoin="round"/>','#fff','#8b6a78')},
- usagi:{n:'うさぎ柄',m:'うさぎ',c:['pink','lav','mizu','mint','cream'],w:1.5,g:()=>FACE('<g fill="#fff" stroke="#f07ba5" stroke-width="1.400"><ellipse cx="8.500" cy="5" rx="2.200" ry="4.500"/><ellipse cx="15.500" cy="5" rx="2.200" ry="4.500"/></g>','#fff','#f07ba5')},
- kuma:{n:'くま柄',m:'くま',c:['cream','mint','yellow','mizu','white'],w:1.4,g:()=>FACE('<g fill="#d9a06b" stroke="#a8713f" stroke-width="1.400"><circle cx="6" cy="7.500" r="2.800"/><circle cx="18" cy="7.500" r="2.800"/></g>','#d9a06b','#a8713f')},
- hiyoko:{n:'ひよこ柄',m:'ひよこ',c:['mizu','mint','white','pink'],w:1,g:()=>'<circle cx="12" cy="13" r="8" fill="#ffd84f" stroke="#e5a92c" stroke-width="1.300"/><circle cx="9" cy="11.500" r="1.200" fill="#4a3540"/><circle cx="15" cy="11.500" r="1.200" fill="#4a3540"/><path d="M10 14h4l-2 2.600z" fill="#ff8a3c"/>'},
- heart:{n:'ハート柄',m:'ハート',c:['pink','white','red','black','cream'],w:1.4,g:i=>`<path d="${HEART}" fill="${i}"/>`},
- ribbon:{n:'リボン柄',m:'リボン',c:['pink','lav','white','black','mizu'],w:1.4,g:i=>`<path d="M12 11L3 6v11l9-5 9 5V6zM11 13l-3 7 3-1.500zM13 13l3 7-3-1.500z" fill="${i}"/><circle cx="12" cy="11.500" r="2.200" fill="${i}" stroke="#0002" stroke-width=".8"/>`},
- star:{n:'星柄',m:'星',c:['navy','lav','yellow','mizu','black'],w:1.1,g:i=>`<path d="M12 2.500l2.800 6 6.500.8-4.800 4.500 1.300 6.500L12 17l-5.800 3.300 1.300-6.500L2.700 9.300l6.500-.8z" fill="${i}"/>`},
- niji:{n:'雲と虹の柄',m:'虹',c:['mizu','lav','pink','mint'],w:1,g:()=>'<g fill="none" stroke-width="2.200"><path d="M4 15a8 8 0 0 1 16 0" stroke="#ff8fae"/><path d="M6.200 15a5.800 5.800 0 0 1 11.600 0" stroke="#ffe07a"/><path d="M8.400 15a3.600 3.600 0 0 1 7.200 0" stroke="#7fd3c4"/></g><g fill="#fff"><circle cx="4.500" cy="16" r="3"/><circle cx="8" cy="16.500" r="2.500"/><circle cx="19.500" cy="16" r="3"/><circle cx="16" cy="16.500" r="2.500"/></g>'},
- lemon:{n:'レモン柄',m:'レモン',c:['mizu','white','mint','navy'],w:.9,g:()=>'<path d="M3 13c2-6 13-9 17-4 0 0 1.500.5 1.500 1.500S20 12 20 12c-2 6-12 8-15 4 0 0-2 0-2.500-1S3 13 3 13z" fill="#ffd93b" stroke="#e8b81e" stroke-width="1"/><path d="M14 7c0-3 3-5 6-4 0 3-3 5-6 4z" fill="#5fb870"/>'},
- koakuma:{n:'小悪魔柄',m:'小悪魔',c:['black','pink','lav','white'],w:1,g:()=>'<path d="M12 10L8 7.500 1.500 6l1.500 4-1 4 4-1 2 2.500 4-3 4 3 2-2.500 4 1-1-4 1.500-4L16 7.500z" fill="#8c5fd0"/><path d="M12 19c-4-3-6-5-6-7.500C6 9.600 7.500 8.500 9 8.500c1.300 0 2.300.7 3 1.700.7-1 1.700-1.700 3-1.700 1.500 0 3 1.100 3 3 0 2.500-2 4.500-6 7.500z" fill="#ff4f9d" stroke="#fff" stroke-width=".9"/>'},
- dot:{n:'水玉柄',m:'水玉',c:['pink','mizu','mint','yellow','red'],w:1,s:1,g:i=>`<circle cx="12" cy="12" r="5" fill="${i}"/>`},
- check:{n:'ギンガムチェック',m:'チェック',c:['pink','mizu','red','mint','yellow'],w:1.2,s:1},
- stripe:{n:'ストライプ柄',m:'ストライプ',c:['mizu','pink','mint','navy'],w:.8,s:1},
- wagara:{n:'和柄',m:'和柄',c:['red','navy','lav','black'],w:.35,s:1},
+ ichigo:{n:'いちご柄',m:'いちご',c:['white','pink','cream','mint','mizu'],w:1.6,t:56,g:x=>[[11,12,.8,-14,M.berry(x.r)],[40,22,.66,16,M.berry(x.r)],[19,42,.7,10,M.berry(x.r)],[47,49,.8,-12,M.berry(x.r)],[27,7,.42,0,M.flower(x.h==='#ffffff'?'#fbd3de':x.l,'#f7c64f')],[54,34,.42,20,M.flower(x.h==='#ffffff'?'#fbd3de':x.l,'#f7c64f')],[33,36,.34,0,M.leaf('#7fb58a')],[4,30,.34,40,M.leaf('#7fb58a')],[34,54,.3,-30,M.leaf('#7fb58a')]]},
+ hana:{n:'小花柄',m:'小花',c:['pink','mizu','lav','cream','navy','mint'],w:1.6,t:52,g:x=>[[10,10,.62,0,M.flower(x.l,'#f7c64f')],[36,17,.5,20,M.flower(x.m,x.l)],[20,33,.5,10,M.flower(x.m,x.l)],[45,38,.62,0,M.flower(x.l,'#f7c64f')],[23,11,.46,20,M.sprig(x.m)],[8,25,.44,-60,M.sprig(x.m)],[33,45,.44,150,M.sprig(x.m)],[47,6,.3,0,M.flower(x.l,x.m)],[7,45,.3,0,M.flower(x.l,x.m)],[32,30,.25,0,M.dot(x.l)],[24,22,.22,0,M.dot(x.l)]]},
+ sakura:{n:'桜柄',m:'桜',c:['white','lav','mizu','navy','cream'],w:.4,t:60,g:x=>{const d=x.k,a=x.h==='#fac8d6'?'#fff':d?'#fbd0dc':'#f7a9c0',b=d?'#fff':x.h==='#fac8d6'?'#ee8fab':'#fbcfdb';return [[14,14,.95,0,M.sakura(a,'#e0708e')],[44,40,.85,24,M.sakura(a,'#e0708e')],[43,11,.55,10,M.sakura(b,'#e9899f')],[13,45,.6,40,M.sakura(b,'#e9899f')],[29,29,.55,30,M.petal(a)],[56,24,.5,-50,M.petal(b)],[29,54,.5,110,M.petal(a)],[30,4,.4,70,M.petal(b)]]}},
+ neko:{n:'ねこ柄',m:'ねこ',c:['mizu','lav','pink','cream','navy','yellow'],w:1.5,t:58,g:x=>[[13,16,.85,0,M.cat(x.l)],[42,45,.85,0,M.cat(x.l)],[43,14,.72,0,M.cat(x.m)],[14,46,.72,0,M.cat(x.m)],[28,30,.42,15,M.paw(x.m)],[57,30,.42,-15,M.paw(x.l)],[28,2,.3,0,M.dot(x.l)]]},
+ usagi:{n:'うさぎ柄',m:'うさぎ',c:['pink','lav','mizu','mint','navy'],w:1.5,t:58,g:x=>[[13,17,.85,-6,M.bunny(x.l,x.h)],[43,46,.85,6,M.bunny(x.l,x.h)],[43,16,.66,5,M.bunny(x.m,x.h)],[14,47,.66,-5,M.bunny(x.m,x.h)],[28,31,.34,0,M.flower(x.l,x.m)],[57,31,.34,0,M.flower(x.l,x.m)],[28,4,.22,0,M.dot(x.m)],[28,56,.22,0,M.dot(x.l)]]},
+ kuma:{n:'くま柄',m:'くま',c:['cream','white','mint','mizu','pink'],w:1.4,t:54,g:x=>[[13,14,.86,-8,M.bear()],[40,41,.86,8,M.bear()],[40,13,.42,0,M.bow(x.m)],[13,41,.42,0,M.bow(x.m)],[27,27,.3,0,M.heart(x.m)],[27,1,.22,0,M.dot(x.m)],[0,27,.3,0,M.heart(x.m)]]},
+ hiyoko:{n:'ひよこ柄',m:'ひよこ',c:['mizu','white','mint','pink'],w:1,t:54,g:x=>[[13,14,.84,0,M.chick(x.y)],[40,41,.84,0,M.chick(x.y)],[40,13,.36,0,M.flower(x.l===x.h?x.m:x.l,'#f7c64f')],[13,40,.36,20,M.flower(x.l===x.h?x.m:x.l,'#f7c64f')],[27,27,.34,-20,M.sprig(x.m)],[53,27,.34,30,M.sprig(x.m)],[27,1,.22,0,M.dot(x.m)]]},
+ heart:{n:'ハート柄',m:'ハート',c:['white','pink','red','black','cream'],w:1.4,t:48,g:x=>[[10,11,.68,-14,M.heart(x.m)],[34,35,.68,12,M.heart(x.m)],[34,11,.42,16,M.heart(x.l)],[10,35,.42,-12,M.heart(x.l)],[22,23,.36,0,M.hline(x.m)],[46,23,.3,-10,M.heart(x.m)],[22,46,.3,10,M.heart(x.l)]]},
+ ribbon:{n:'リボン柄',m:'リボン',c:['pink','white','black','lav','mizu'],w:1.5,t:52,g:x=>[[13,14,.8,-10,M.bow(['#ffffff','#fdf3e1'].includes(x.h)?x.m:x.l)],[39,40,.8,10,M.bow(['#ffffff','#fdf3e1'].includes(x.h)?x.m:x.l)],[39,13,.26,0,M.dot(x.m)],[13,40,.26,0,M.dot(x.m)],[26,27,.26,0,M.heart(x.m)],[52,27,.26,0,M.heart(x.m)]]},
+ star:{n:'星柄',m:'星',c:['navy','lav','mizu','black','white'],w:1.1,t:54,g:x=>[[11,12,.6,-12,M.star(x.h==='#ffffff'?x.m:x.l)],[40,39,.6,14,M.star(x.h==='#ffffff'?x.m:x.l)],[37,12,.36,10,M.star(x.y?x.m:'#f7d06a')],[13,38,.36,-10,M.star(x.y?x.m:'#f7d06a')],[25,25,.42,0,M.spark(x.l===x.h?x.m:x.l)],[52,24,.3,0,M.spark(x.m)],[24,50,.3,0,M.spark(x.m)],[25,6,.2,0,M.dot(x.l)],[45,26,.18,0,M.dot(x.l)],[4,26,.18,0,M.dot(x.l)],[33,50,.18,0,M.dot(x.l)]]},
+ niji:{n:'雲と虹の柄',m:'虹',c:['mizu','lav','pink','white'],w:1,t:60,g:x=>{const w=x.h==='#ffffff'?'#d5eaf6':'#fff';return [[14,15,.82,0,M.rainbow()],[45,46,.82,0,M.rainbow()],[44,16,.78,0,M.cloud(w)],[15,46,.78,0,M.cloud(w)],[30,30,.24,0,M.spark(w)],[59,31,.26,0,M.heart('#f7a9c0')],[30,3,.18,0,M.dot(w)]]}},
+ lemon:{n:'レモン柄',m:'レモン',c:['mizu','white','mint','navy'],w:.9,t:60,g:x=>[[14,14,.92,-24,M.lemon(x.y)],[45,44,.92,22,M.lemon(x.y)],[44,14,.72,0,M.slice()],[14,45,.72,20,M.slice()],[26,7,.5,30,M.leaf('#6fae83')],[56,36,.5,-34,M.leaf('#6fae83')],[29,30,.36,20,M.flower(x.h==='#ffffff'?'#fbe7b0':'#fff','#f7c64f')],[30,54,.4,-20,M.leaf('#6fae83')]]},
+ koakuma:{n:'小悪魔柄',m:'小悪魔',c:['black','pink','lav','white'],w:1.1,t:58,g:x=>{const k=x.k,b=x.b||'#4a3f5e';return [[13,16,.72,-10,M.devil(x.r?'#fff':'#ec5c8b',b)],[42,45,.72,10,M.devil(x.r?'#fff':'#ec5c8b',b)],[42,14,.74,8,M.bat(b)],[13,45,.74,-8,M.bat(b)],[28,30,.36,0,M.spark(k?'#fff':x.m)],[57,29,.28,0,M.spark(k?'#fff':x.m)],[28,3,.24,0,M.heart(x.m)],[29,55,.2,0,M.dot(b)]]}},
+ dot:{n:'水玉柄',m:'水玉',c:['mizu','pink','navy','mint','lav'],w:1,s:1,t:18,g:x=>[[4.5,4.5,.62,0,M.dot(x.i)],[13.5,13.5,.62,0,M.dot(x.i)]]},
+ check:{n:'ギンガムチェック',m:'チェック',c:['pink','mizu','red','mint','yellow','lav'],w:1.5,s:1},
+ stripe:{n:'ストライプ柄',m:'ストライプ',c:['mizu','pink','mint','navy','lav'],w:.8,s:1},
+ wagara:{n:'和柄',m:'和柄',c:['navy','red','lav','mint'],w:.35,s:1},
  muji:{n:'無地',m:'',c:['white','navy','mint','cream','black'],w:.12,s:1}
 };
-const ENC=s=>`url('data:image/svg+xml,${encodeURIComponent(s)}')`;
+// G=模様の間隔（1で元の詰まり具合。大きいほど広い）
+const G=1.22;
+const ENC=s=>`url('data:image/svg+xml,${encodeURIComponent(s)}')`,PCACHE={};
 function patBg(x,z){
- z=z||1;const p=PATS[x.p]||PATS.muji,i=(DCOL[x.c]||DCOL.pink).i,u=n=>n*z+'px';
- if(x.p==='muji')return 'linear-gradient(transparent,transparent)';
- if(x.p==='check')return `linear-gradient(90deg,${i}99 50%,transparent 0) 0 0/${u(18)} ${u(18)},linear-gradient(${i}99 50%,transparent 0) 0 0/${u(18)} ${u(18)}`;
- if(x.p==='stripe')return `repeating-linear-gradient(90deg,${i}cc 0 ${u(5)},transparent ${u(5)} ${u(13)})`;
- if(x.p==='wagara')return ENC(`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><g fill="none" stroke="${i}" stroke-width="1.300"><circle cx="0" cy="0" r="12"/><circle cx="24" cy="0" r="12"/><circle cx="0" cy="24" r="12"/><circle cx="24" cy="24" r="12"/><circle cx="12" cy="12" r="12"/></g></svg>`)+` 0 0/${u(24)} ${u(24)}`;
- const g=p.g(i);return ENC(`<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48"><g transform="translate(2 2) rotate(-8 10 10) scale(.86)">${g}</g><g transform="translate(26 26) rotate(10 10 10) scale(.86)">${g}</g></svg>`)+` 0 0/${u(40)} ${u(40)}`;
+ z=z||.78;const key=[x.c,x.p,z].join();if(PCACHE[key])return PCACHE[key];
+ const p=PATS[x.p]||PATS.muji,X=DCOL[x.c]||DCOL.pink,i=X.i,u=n=>n*z+'px';let r;
+ if(x.p==='muji')r='linear-gradient(transparent,transparent)';
+ else if(x.p==='check'&&X.k)r=ENC(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="64" height="64" shape-rendering="crispEdges"><path d="M8 0h8v8H8zM0 8h8v8H0z" fill="${i}" opacity=".52"/><path d="M0 0h8v8H0z" fill="${i}"/></svg>`)+` 0 0/${u(16)} ${u(16)}`;
+ else if(x.p==='check')r=`linear-gradient(90deg,${i}99 50%,transparent 0) 0 0/${u(16)} ${u(16)},linear-gradient(${i}99 50%,transparent 0) 0 0/${u(16)} ${u(16)}`;
+ else if(x.p==='stripe')r=`repeating-linear-gradient(90deg,transparent 0 ${u(3)},${i} ${u(3)} ${u(7)},transparent ${u(7)} ${u(10)},${i}b0 ${u(10)} ${u(11)},transparent ${u(11)} ${u(13)})`;
+ else if(x.p==='wagara')r=ENC(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48"><g fill="none" stroke="${i}" stroke-width=".9"><circle r="12"/><circle cx="24" r="12"/><circle cy="24" r="12"/><circle cx="24" cy="24" r="12"/><circle cx="12" cy="12" r="12"/></g><g fill="${i}"><circle cx="12" cy="0" r="1.300"/><circle cx="12" cy="24" r="1.300"/><circle cx="0" cy="12" r="1.300"/><circle cx="24" cy="12" r="1.300"/></g></svg>`)+` 0 0/${u(22)} ${u(22)}`;
+ else{const T=+(p.t*G).toFixed(2),o=[];p.g(X).forEach(([a0,b0,s,d,g])=>{const a=+(a0*G).toFixed(2),b=+(b0*G).toFixed(2),e=13*s;for(const dx of [-T,0,T])for(const dy of [-T,0,T]){const X1=+(a+dx).toFixed(2),Y1=+(b+dy).toFixed(2);if(X1>-e&&X1<T+e&&Y1>-e&&Y1<T+e)o.push(`<g transform="translate(${X1} ${Y1}) rotate(${d}) scale(${s})">${g}</g>`)}});
+  r=ENC(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${T} ${T}" width="${T*2}" height="${T*2}">${o.join('')}</svg>`)+` 0 0/${u(T)} ${u(T)}`}
+ return PCACHE[key]=r;
 }
+// 絵のまん中が (cx,cy) に来るように、柄の始まりをずらす
+function patAt(x,cx,cy,z){
+ z=z||.78;const p=PATS[x.p],b=patBg(x,z);if(!p||!p.t||p.t<=20)return b;
+ const [a,c]=p.g(DCOL[x.c]||DCOL.pink)[1];return b.replace(/\) 0 0\//,`) ${(cx-a*G*z).toFixed(1)}px ${(cy-c*G*z).toFixed(1)}px/`)}
 const dn=x=>x.p==='muji'?DCOL[x.c].a+'無地':DCOL[x.c].a+PATS[x.p].n;
 const WRAPS=['ランチクロス','巾着袋','風呂敷','ランチバッグ','ミニトート',''];
 const CUTS=['お箸','スプーン','フォーク','お箸とスプーン','割り箸','使い捨てスプーン','使い捨てフォーク','使い捨てのフォークとスプーン',''];
-const DISP=k=>/割り箸|使い捨て/.test(k);
-const cutName=x=>x.p==='muji'?x.k:DISP(x.k)?`${x.k}（${PATS[x.p].n}の袋）`:PATS[x.p].n+'の'+x.k;
+const cutName=x=>x.p==='muji'?x.k:PATS[x.p].n+'の'+x.k;
 // 飾り：言葉, 合うモチーフ, 場面
 const ORN=[['ハートのピック','heart,ribbon,koakuma','lv'],['いちごのピック','ichigo'],['お花のピック','hana,sakura','hn'],['うさぎの耳のピック','usagi','ch'],['ねこの顔のピック','neko','ch'],['くまの顔のピック','kuma','ch'],['ひよこのピック','hiyoko','ch,pc'],['お星さまのピック','star,niji','sp'],['リボンのピック','ribbon,koakuma','lv'],['小悪魔のしっぽのピック','koakuma','lv'],['おめめのピック','neko,usagi,kuma,koakuma','ch'],['手作りの小さな旗','star,check','sp,pc,ch'],['パールのピック','ribbon,heart','lv'],['お花の形のおかずカップ','hana,sakura','hn'],['水玉のおかずカップ','dot,ichigo,hiyoko'],['ギンガムチェックのおかずカップ','check,ichigo,lemon','pc'],['レースのおかずカップ','ribbon,hana,koakuma','lv'],['ハート形のシリコンカップ','heart','lv'],['くま形のシリコンカップ','kuma','ch'],['レースペーパー','ribbon,heart,hana','lv'],['ねこ形のバラン','neko'],['お花畑のバラン','hana,usagi,hiyoko','pc'],['星空のバラン','star,niji'],['レモンのワックスペーパー','lemon','pc'],['くまの形の醤油入れ','kuma','ch'],['おさかなの形の醤油入れ','neko,wagara'],['のりで作ったにっこり顔','kuma,usagi,neko,hiyoko','ch'],['のりで切り抜いたハート','heart,koakuma','lv'],['桜の花びらの飾り麩','sakura,wagara','hn'],['結んだ水引の飾り','wagara','wn'],['「ファイト！」の旗','star,stripe','sp,wn'],['虹色のピック','niji','pc']];
 const PLAINO=['シンプルな木のピック','葉っぱのバラン','白いおかずカップ','ワックスペーパー'];
 const flN=x=>DCOL[x.c].a+(x.p==='muji'?'':PATS[x.p].n+'の');
 const DROW={
- box:['箱の柄',pl=>dn(pl.deco.box)],
+ box:['弁当箱',pl=>dn(pl.deco.box)],
  wrap:['包み',pl=>pl.deco.wrap.k?flN(pl.deco.wrap)+pl.deco.wrap.k:''],
  flask:['水筒',pl=>pl.drink==='flask'&&pl.meal.some(x=>x.c==='b')?flN(pl.deco.flask)+'水筒':''],
  orn:['飾り',pl=>pl.deco.orn.v.join('、')],
@@ -861,10 +974,10 @@ function rollDeco(pl){
  const SC={ch:['neko','usagi','kuma','hiyoko'],lv:['heart','ribbon','ichigo','koakuma'],pc:['check','lemon','niji','hiyoko','ichigo'],sp:['star','stripe','check'],hn:['sakura','hana'],wn:['wagara','star']}[pl.style]||[];
  const keys=Object.keys(PATS);
  if(!B.lk){const old=B.p;B.p=pw(keys,k=>(low?(PATS[k].s?(k==='muji'?3:1.5):.08):PATS[k].w*(pl.cute==='high'&&PATS[k].s?.3:1))*(SC.includes(k)?8:SC.length?.25:1)*(pl.style==='和'&&['wagara','sakura','hana'].includes(k)?4:1)*(k===old?.1:1));
-  const c=PATS[B.p].c.filter(x=>!low||!['pink','red'].includes(x)||PATS[B.p].c.length<3);B.c=rnd(c.length?c:PATS[B.p].c)}
+  const c=PATS[B.p].c.filter(x=>!low||!['pink','red'].includes(x)||PATS[B.p].c.length<3);B.c=low?(Math.random()<.45?rnd(['white','navy','black']):rnd(c.length?c:PATS[B.p].c)):Math.random()<.22?rnd(Object.keys(DCOL).filter(x=>DCOL[x].g)):rnd(PATS[B.p].c)}
  const box=pl.mbox,mate={neko:['dot','check'],usagi:['hana','dot','ribbon'],kuma:['check','stripe'],hiyoko:['check','dot'],ichigo:['check','dot'],lemon:['stripe','check'],koakuma:['heart','ribbon','stripe'],heart:['dot','ribbon','stripe'],ribbon:['dot','stripe','heart'],star:['stripe','niji'],niji:['star','dot'],hana:['check','dot'],sakura:['wagara','hana'],wagara:['wagara','muji'],dot:['muji','stripe'],check:['muji','dot'],stripe:['muji','check'],muji:['muji','stripe','check']}[B.p];
  if(!W.lk){W.k=box==='basket'||box==='aud'||box==='gpack'?rnd(['','ミニトート']):box==='juu'?'風呂敷':['jar','soup'].includes(box)?rnd(['巾着袋','ランチバッグ']):pl.style==='和'?rnd(['風呂敷','巾着袋','ランチクロス']):rnd(['ランチクロス','ランチクロス','巾着袋','巾着袋','ランチバッグ','ミニトート']);
-  W.p=Math.random()<.25&&!low?B.p:rnd(mate);const h={pink:['white','cream','red','mint','lav'],red:['white','cream','pink'],cream:['pink','mint','yellow'],yellow:['white','mizu','mint'],mint:['white','cream','pink'],mizu:['white','cream','yellow','navy'],lav:['white','pink','mizu'],white:['pink','mizu','mint','red'],navy:['white','mizu','red'],black:['pink','lav','white','red']}[B.c];W.c=low&&B.c!=='white'?rnd(['white','navy','cream'].filter(x=>x!==B.c)):rnd(h)}
+  W.p=Math.random()<.25&&!low?B.p:rnd(mate);const h={pink:['white','cream','red','mint','lav'],red:['white','cream','pink'],cream:['pink','mint','yellow'],yellow:['white','mizu','mint'],mint:['white','cream','pink'],mizu:['white','cream','yellow','navy'],lav:['white','pink','mizu'],white:['pink','mizu','mint','red'],navy:['white','mizu','red'],black:['pink','lav','white','red'],vpink:['white','black','pink'],orange:['white','cream','navy'],kiiro:['white','navy','kiiro'],lime:['white','yellow','green'],green:['white','cream','lime'],turq:['white','mizu','yellow'],blue:['white','mizu','navy'],purple:['white','lav','black']}[B.c]||['white'];W.c=low&&B.c!=='white'?rnd(['white','navy','cream'].filter(x=>x!==B.c)):rnd(h)}
  if(!D.flask.lk){D.flask.c=Math.random()<.5?B.c:rnd(PATS[B.p].c);D.flask.p=low||Math.random()<.4?'muji':B.p}
  if(!D.orn.lk){if(low)D.orn.v=[rnd(PLAINO)];else{const n=pl.cute==='high'?4:2,v=[];while(v.length<n){const o=pw(ORN.filter(x=>!v.includes(x)),x=>(x[1].split(',').includes(B.p)?14:mate.some(q=>x[1].split(',').includes(q))?2:.5)*((x[2]||'').split(',').includes(pl.style)?5:1)*(/桜/.test(x[0])&&pl.style!=='hn'&&B.p!=='sakura'?.05:1)*(v.some(q=>q[0].slice(-3)===x[0].slice(-3))?.2:1));v.push(o)}D.orn.v=v.map(x=>x[0])}}
  if(!D.cut.lk){const r=pl.meal.map(x=>DM.get(x.id)).filter(Boolean),g=r.filter(d=>d.cat==='r').map(d=>d.grp),pt=r.some(d=>/パスタ|ナポリタン/.test(d.name)),st=r.some(d=>d.cat==='j'&&d.tags.includes('big'));
@@ -877,20 +990,31 @@ const KINP='M20 9Q25 3 31 7Q36 2 42 6Q48 2 53 7Q59 3 64 9C65 16 59 21 56 27C73 3
 function kinSvg(c){
  const k=['white','cream','yellow'].includes(c)?'#ff7fb0':'#fff',o='#4a3a48';
  const cord=(d,w)=>`<path d="${d}" fill="none" stroke="${o}" stroke-width="${w+2}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${k}" stroke-width="${w}" stroke-linecap="round"/>`;
- return `<svg viewBox="0 0 84 88" aria-hidden="true"><path d="M28 27C36 32 48 32 56 27L58 34C48 39 36 39 26 34Z" fill="#1d192222"/><g fill="none" stroke="#1d192255" stroke-width="1.3" stroke-linecap="round"><path d="M31 9Q33 17 34 24M42 8V24M53 9Q51 17 50 24M32 33Q27 41 23 50M38 34Q36 43 35 50M46 34Q48 43 49 50M52 33Q57 41 61 50"/></g><path d="${KINP}" fill="none" stroke="#1d192266" stroke-width="1.6" stroke-linejoin="round"/>${cord('M28 27Q42 32 56 27',2.6)}${cord('M42 30C34 20 25 23 27 29C29 34 37 33 42 30C50 20 59 23 57 29C55 34 47 33 42 30',2)}${cord('M41 31Q37 38 34 44',2)}${cord('M43 31Q47 38 50 45',2)}<g fill="${k}" stroke="${o}" stroke-width="1"><circle cx="42" cy="30" r="3"/><circle cx="33.5" cy="46" r="3"/><circle cx="50.500" cy="47" r="3"/></g></svg>`}
+ return `<svg viewBox="0 0 84 88" aria-hidden="true"><path d="M28 27C36 32 48 32 56 27L58 34C48 39 36 39 26 34Z" fill="#1d192222"/><g fill="none" stroke="#1d192255" stroke-width="1.3" stroke-linecap="round"><path d="M31 9Q33 17 34 24M42 8V24M53 9Q51 17 50 24M32 33Q27 41 23 50M38 34Q36 43 35 50M46 34Q48 43 49 50M52 33Q57 41 61 50"/></g><path d="${KINP}" fill="none" stroke="#1d192290" stroke-width="1.6" stroke-linejoin="round"/>${cord('M28 27Q42 32 56 27',2.6)}${cord('M42 30C34 20 25 23 27 29C29 34 37 33 42 30C50 20 59 23 57 29C55 34 47 33 42 30',2)}${cord('M41 31Q37 38 34 44',2)}${cord('M43 31Q47 38 50 45',2)}<g fill="${k}" stroke="${o}" stroke-width="1"><circle cx="42" cy="30" r="3"/><circle cx="33.5" cy="46" r="3"/><circle cx="50.500" cy="47" r="3"/></g></svg>`}
 function petSvg(h){
  const o='#1d192266';
  return `<svg class="ptb" viewBox="0 0 40 88" aria-hidden="true"><path d="M14 10V17C14 24 4 26 4 36V79Q4 86 11 86H29Q36 86 36 79V36C36 26 26 24 26 17V10Z" fill="#f4fafd"/><path d="M4.500 34C6 27 14 24 14 19H26C26 24 34 27 35.500 34L36 36V79Q36 86 29 86H11Q4 86 4 79V36Z" fill="${h}"/><rect x="4" y="42" width="32" height="24" fill="#fff"/><path d="${HEART}" transform="translate(10.400 44.500) scale(.8)" fill="#ff5fa6"/><path d="M4 42H36M4 66H36M8 73H32M8 79H32" stroke="${o}" stroke-width="1.200"/><path d="M9 33V40M9 69V71" stroke="#fff" stroke-width="2.400" stroke-linecap="round" opacity=".8"/><path d="M14 10V17C14 24 4 26 4 36V79Q4 86 11 86H29Q36 86 36 79V36C36 26 26 24 26 17V10Z" fill="none" stroke="${o}" stroke-width="1.600"/><rect x="12" y="2" width="16" height="9" rx="2" fill="#ff9cc3" stroke="${o}" stroke-width="1.500"/></svg>`}
 function drinkPic(pl,s){
  const i=pl.meal.findIndex(x=>x.c==='b'),d=i>=0&&DM.get(pl.meal[i].id);if(!d||pl.drink==='none')return '';
- const pet=pl.drink==='pet',w=pet?'ペットボトル':sporty(d)?'スポドリ対応水筒':fizzy(d)?'炭酸対応水筒':'水筒';
- return `<button class="dk1" data-act="${pet?'swap':'dedit'}" ${pet?`data-i="${i}"`:'data-k="flask"'} aria-label="${esc(d.short)}（${w}）${pet?'を入れ替える':'の色と柄を変える'}">${pet?petSvg(COL[d.col]||COL.br):`<i class="flk"><i class="flc"></i><i class="flb" style="${s(pl.deco.flask)}"></i></i>`}<small>${w}<b>${esc(d.short)}</b></small></button>`}
+ const pet=pl.drink==='pet',w=pet?'ペットボトル':sporty(d)?'スポドリ対応':fizzy(d)?'炭酸対応':'水筒';
+ return `<button class="dk1" data-act="${pet?'swap':'dedit'}" ${pet?`data-i="${i}"`:'data-k="flask"'} aria-label="${esc(d.short)}（${w}）${pet?'を入れ替える':'の中身と柄を変える'}">${pet?petSvg(COL[d.col]||COL.br):`<i class="flk"><i class="flc"></i><i class="flb" style="${PATS[pl.deco.flask.p].t>20?s(pl.deco.flask).replace(") 0 0/",") -5px 4px/"):s(pl.deco.flask)}"></i></i>`}<small><u>${w}</u><b>${esc(d.short)}</b></small></button>`}
+// ランチバッグとミニトート：形は .wr.bag / .wr.tote の clip-path と同じ線
+function bagSvg(c){
+ const h=DCOL[c].h,o='#1d192299',H='M28 33V21Q28 9 39 9H45Q56 9 56 21V33';
+ return `<svg viewBox="0 0 84 88" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="${H}" stroke="${o}" stroke-width="8.500"/><path d="${H}" stroke="${h}" stroke-width="5.500"/></g>
+ <path d="M11 31H73Q77.500 31 78 36L78.150 38H5.850L6 36Q6.500 31 11 31Z" fill="${h}"/><path d="M5.850 38H78.150" stroke="${o}" stroke-width="1.200"/>
+ <path d="${BAGP}" fill="none" stroke="${o}" stroke-width="1.600" stroke-linejoin="round"/></svg>`}
+function toteSvg(c){
+ const h=DCOL[c].h,o='#1d192299',H='M27 45V21Q27 6 42 6Q57 6 57 21V45';
+ return `<svg viewBox="0 0 84 88" aria-hidden="true"><g fill="none"><path d="${H}" stroke="${o}" stroke-width="6.800"/><path d="${H}" stroke="${h}" stroke-width="4.200"/></g><path d="M23.600 45h6.800M53.600 45h6.800" stroke="${o}" stroke-width="1.300"/>
+ <path d="${TOTEP}" fill="none" stroke="${o}" stroke-width="1.600" stroke-linejoin="round"/></svg>`}
+const BAGP='M11 31H73Q77.500 31 78 36L81 75Q81.500 85 72 85H12Q2.500 85 3 75L6 36Q6.500 31 11 31Z',TOTEP='M7 29H77L72.500 79Q72 85 66 85H18Q12 85 11.500 79Z';
 function lidPic(pl,ds){
  const b=BOXES[pl.mbox],B=pl.deco.box,W=pl.deco.wrap,s=x=>`background:${patBg(x)},${DCOL[x.c].h}`;
- const cls={juu:'sq',don:'rd',soup:'cy',jar:'cy',wappa:'ov',take:'lf',basket:'bk'}[pl.mbox]||'';
- const lid=b.nat?`<i class="lid ${cls}" style="background:${b.c}"><i class="band" style="${s(B)}"></i></i>`:`<i class="lid ${cls}" style="${s(B)}"></i>`;
- const w=W.k,wc=w==='巾着袋'?'kin':/バッグ|トート/.test(w)?'bag':'clo';
- return `<p class="bxn">${esc(boxName(pl,ds))}</p><div class="lids"><button data-act="dedit" data-k="box" aria-label="箱の柄を変える">${lid}<small>${b.nat?'箱':'ふた'}</small></button>${w?`<button data-act="dedit" data-k="wrap" aria-label="包みを変える"><i class="wr ${wc}">${wc==='bag'?'<i class="hd"></i>':''}<i class="wb" style="${s(W)}"></i>${wc==='kin'?kinSvg(W.c):''}${wc==='clo'?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12L2 6v12zM12 12l10-6v12z" fill="${DCOL[W.c].h}" stroke="#0004" stroke-width="1" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="${DCOL[W.c].h}" stroke="#0004"/></svg>`:''}</i><small>${esc(w)}</small></button>`:''}${drinkPic(pl,s)}</div>`;
+ const cls={juu:'sq',don:'rd',soup:'cy',jar:'cy',wappa:'ov',take:'lf',basket:'bk',aud:'tp'}[pl.mbox]||'';
+ const lid=b.nat?`<i class="lid ${cls}${b.wood?" wood":b.weave?" weave":""}" style="background:${b.c}"><i class="band" style="background:${patAt(B,...(b.weave?[56,10,.65]:b.wood?[7.5,36,.5]:[52,7.5,.5]))},${DCOL[B.c].h}"></i></i>`:`<i class="lid ${cls}" style="background:${patAt(B,...({sq:[39,39],rd:[40,40],cy:[32,42]}[cls]||[52,36]))},${DCOL[B.c].h}"></i>`;
+ const w=W.k,wc=w==='巾着袋'?'kin':/バッグ/.test(w)?'bag':/トート/.test(w)?'tote':'clo';
+ return `<p class="bxn"><span>${esc(boxName(pl,ds)).replace(b.n,`<span class="nw">${b.n}</span>`).replace(/（.*）$/,x=>`<span class="nw">${x}</span>`)}</span></p><div class="lids">${b.plain?`<button data-act="dedit" data-k="box" aria-label="弁当箱を変える"><i class="lid lf bamboo"></i><small><u>竹皮</u></small></button>`:`<button data-act="dedit" data-k="box" aria-label="弁当箱を変える">${lid}<small><u>${b.lb||(b.nat?'箱':'ふた')}</u></small></button>`}${w?`<button data-act="dedit" data-k="wrap" aria-label="包みを変える"><i class="wr ${wc}"><i class="wb" style="background:${patAt(W,...({kin:[42,75],bag:[42,73.5],tote:[42,74]}[wc]||[39,35]))},${DCOL[W.c].h}"></i>${wc==='kin'?kinSvg(W.c):wc==='bag'?bagSvg(W.c):wc==='tote'?toteSvg(W.c):''}</i><small><u>${esc(w)}</u></small></button>`:''}${drinkPic(pl,s)}</div>`;
 }
 
 // 飲み物の持っていき方
@@ -900,7 +1024,7 @@ const STY=[['','おまかせ'],['和','和風'],['洋','洋風'],['中','中華�
 const SCN=[['ch','キャラ弁'],['lv','好きな人へ'],['pc','遠足・ピクニック'],['sp','運動会'],['hn','お花見'],['wn','勝負の日']];
 const STYLES=STY.concat(SCN),isScn=s=>SCN.some(x=>x[0]===s);
 // 色
-const COL={re:'#ff7b84',or:'#ffb163',ye:'#ffdf6b',gr:'#8fd486',br:'#d8a673',wh:'#fbf7ee',pk:'#ffb8d6',pu:'#c9a5e6',bk:'#a9a3b5',bl:'#a9dcf0'};
+const COL={re:'#f6989d',or:'#fbc38f',ye:'#fce39a',gr:'#afdca6',br:'#e0b993',wh:'#fefaf2',pk:'#fbcada',pu:'#d3bdea',bk:'#bab4c6',bl:'#c6e6f5'};
 const COLN=[['br','茶'],['re','赤'],['or','オレンジ'],['ye','黄'],['gr','緑'],['wh','白'],['pk','ピンク'],['pu','紫'],['bk','黒']];
 // id,料理名,短い名前,カテゴリ,系統,kcal,P,F,C,食物繊維,塩分,タグ,グループ,色,検索キーワード
 const RAW=[
@@ -1095,7 +1219,7 @@ const RAW=[
 ["g018","ハート形のハムとチーズ","ハートのハムチーズ","g","洋",45,3.5,3.2,0.4,0,0.5,"pork,dairy,ca,o_lv","","pk","ハム,ハート"],
 ["g019","ハムのバラ","ハムのバラ","g","洋",30,3,1.8,0.4,0,0.5,"pork,o_lv,o_ch","","pk","ハム,バラ,花"],
 ["g020","ハートに切ったミニトマト","ハートのミニトマト","g","共通",10,0.4,0,2.2,0.5,0,"veg,o_lv","","re","トマト,ハート"],
-["g021","てんとう虫のミニトマト","てんとう虫トマト","g","共通",12,0.5,0,2.4,0.5,0.1,"veg,o_ch","","re","トマト"],
+["g021","星形チーズをのせたミニトマト","お星さまトマト","g","共通",12,0.5,0,2.4,0.5,0.1,"veg,o_ch","","re","トマト"],
 ["g022","うずら卵のひよこ","うずらのひよこ","g","共通",36,2.5,2.6,0.3,0,0.1,"eggsoy,o_ch","egg","ye","うずら,ひよこ"],
 ["g023","うずら卵のうさぎ","うずらのうさぎ","g","共通",36,2.5,2.6,0.3,0,0.1,"eggsoy,o_ch","egg","wh","うずら,うさぎ"],
 ["g024","星形に抜いたパプリカ","お星さまパプリカ","g","共通",8,0.2,0,1.8,0.4,0,"veg,o_ch","","ye","パプリカ,星"],
@@ -1173,16 +1297,128 @@ const RAW=[
 const MKW={beef:['牛肉','牛'],pork:['豚肉','豚'],chicken:['鶏肉','鶏'],sea:['魚介','魚','シーフード']};
 const addMeat=d=>{Object.keys(MKW).forEach(k=>{if(d.tags.includes(k))MKW[k].forEach(w=>{if(!d.kw.includes(w))d.kw.push(w)})});return d};
 const BASE=RAW.map(a=>addMeat({id:a[0],name:a[1],short:a[2],cat:a[3],style:a[4],kcal:a[5],p:a[6],f:a[7],c:a[8],fib:a[9],salt:a[10],vit:[],min:[],oth:[],pt:'',tags:sp(a[11]),grp:a[12],col:a[13],kw:sp(a[14]),custom:false}));
+// 今あるおかずの、かわいい版 [もとの短い名前,料理名,短い名前]
+const CUTE=[
+["唐揚げ","ハートのピックを刺した鶏の唐揚げ","ハートピックの唐揚げ"],
+["唐揚げ","のりのお顔をつけた鶏の唐揚げ","にこにこ唐揚げ"],
+["鶏の照り焼き","星形チーズをのせた鶏の照り焼き","お星さま照り焼き"],
+["チキン南蛮","お花のゆで卵を添えたチキン南蛮","お花のチキン南蛮"],
+["鶏つくね","のりとチーズのくまさんつくね","くまさんつくね"],
+["チキンナゲット","お星さまの形のチキンナゲット","星のナゲット"],
+["チキンナゲット","ハートの形のチキンナゲット","ハートのナゲット"],
+["ヤンニョムチキン","ハートのチーズをのせたヤンニョムチキン","ハートのヤンニョム"],
+["生姜焼き","お花の人参を添えた豚の生姜焼き","お花の生姜焼き"],
+["野菜の肉巻き","切り口がカラフルなお花みたいな野菜の肉巻き","お花の肉巻き"],
+["豚こま団子","のりとチーズのくまさん肉だんご","くまさん肉だんご"],
+["焼売","コーンをまとったひよこ色の焼売","コーン焼売"],
+["春巻き","両端をひねったキャンディ春巻き","キャンディ春巻き"],
+["ウインナー","ハートに組んだウインナー","ハートのウインナー"],
+["たこさんウインナー","ごまのおめめのたこさんウインナー","おめめのたこさん"],
+["ハムカツ","お星さまの形のハムカツ","星のハムカツ"],
+["デミグラスハンバーグ","星形チーズをのせたデミグラスハンバーグ","星のハンバーグ"],
+["チーズハンバーグ","チーズとのりのねこさんハンバーグ","ねこさんハンバーグ"],
+["豆腐ハンバーグ","のりのお顔の豆腐ハンバーグ","にこにこハンバーグ"],
+["ミートボール","ハートのピックを刺したミートボール","ハートのミートボール"],
+["ミートボール","チーズとのりのくまさんミートボール","くまさんミートボール"],
+["ピーマンの肉詰め","輪切りでお花の形のピーマンの肉詰め","お花の肉詰め"],
+["牛肉コロッケ","チーズとのりのくまさんコロッケ","くまさんコロッケ"],
+["牛肉コロッケ","ハートの形の牛肉コロッケ","ハートのコロッケ"],
+["塩鮭","お花の人参を添えた塩鮭","お花の塩鮭"],
+["鮭のバター醤油焼き","星形の人参を添えた鮭のバター醤油焼き","お星さまの鮭"],
+["日の丸ご飯","カリカリ梅をハートにした日の丸ご飯","ハート梅のご飯"],
+["白いご飯","のりで描いたにっこり顔のご飯","にっこりご飯"],
+["白いご飯","ふりかけで描いたハートのご飯","ハートのご飯"],
+["白いご飯","のりで描いたねこさんご飯","ねこさんご飯"],
+["雑穀ご飯","お花のハムをのせた雑穀ご飯","お花の雑穀ご飯"],
+["のりおかかご飯","ハートに抜いたのりのおかかご飯","ハートののり弁"],
+["のりおかかご飯","のりの切り絵のねこさんのり弁","ねこさんのり弁"],
+["ゆかりご飯","お花のチーズをのせたゆかりご飯","お花のゆかりご飯"],
+["鮭と青菜の混ぜご飯","お花のチーズをのせた鮭と青菜の混ぜご飯","お花の鮭ご飯"],
+["わかめご飯","星形の卵焼きをのせたわかめご飯","お星さまわかめご飯"],
+["とうもろこしご飯","星形の人参をのせたとうもろこしご飯","お星さまコーンご飯"],
+["五目炊き込みご飯","お花の人参を散らした五目炊き込みご飯","お花の五目ご飯"],
+["たけのこご飯","桜の人参をのせたたけのこご飯","桜のたけのこご飯"],
+["三色そぼろ弁当","ハートに盛った三色そぼろご飯","ハートのそぼろ"],
+["三色そぼろ弁当","そぼろとのりのくまさん弁当","くまさんそぼろ"],
+["オムライス","ケチャップで描いたハートのオムライス","ハートのオムライス"],
+["オムライス","のりのお顔のにっこりオムライス","にっこりオムライス"],
+["炒飯","星形のハムをのせた炒飯","お星さま炒飯"],
+["鮭と梅のおにぎり","のりのお顔のにこにこおにぎり","にこにこおにぎり"],
+["塩むすび","ハートに握った塩むすび","ハートのおにぎり"],
+["塩むすび","のりを巻いたぺんぎんおにぎり","ぺんぎんおにぎり"],
+["ツナマヨおにぎり","サッカーボール柄のツナマヨおにぎり","サッカーおにぎり"],
+["焼きおにぎり","チーズとのりのくまさん焼きおにぎり","くまさん焼きおにぎり"],
+["いなり寿司","のりのお顔のくまさんいなり寿司","くまさんいなり"],
+["いなり寿司","卵とハムのお花をのせたいなり寿司","お花のいなり"],
+["太巻き","切り口がお花の飾り巻き寿司","お花の飾り巻き"],
+["太巻き","切り口がパンダの飾り巻き寿司","パンダの飾り巻き"],
+["細巻き","切り口がハートの細巻き","ハートの細巻き"],
+["手まり寿司","お花みたいなサーモンの手まり寿司","お花の手まり寿司"],
+["照り焼きチキン丼","うずらのひよこをのせた照り焼きチキン丼弁当","ひよこの照り焼き丼"],
+["ガパオ風ご飯","お花の目玉焼きをのせたガパオ風ご飯弁当","お花のガパオ風ご飯"],
+["ドライカレー","星形の卵をのせたドライカレー弁当","お星さまカレー"],
+["ナポリタン","お花のウインナーを散らしたナポリタン弁当","お花のナポリタン"],
+["たまごサンド","ハートに型抜きしたたまごサンド","ハートのたまごサンド"],
+["ハムレタスサンド","くまさんに型抜きしたハムレタスサンド","くまさんサンド"],
+["ツナサンド","ねこさんに型抜きしたツナサンド","ねこさんサンド"],
+["チキンラップサンド","ワックスペーパーのキャンディ包みラップサンド","キャンディラップ"],
+["ジャムロールサンド","ハートの窓のいちごジャムサンド","ハートのジャムサンド"],
+["ロールパン","チョコペンのお顔のくまさんロールパン","くまさんパン"],
+["甘い卵焼き","お星さまの形の甘い卵焼き","お星さまの卵焼き"],
+["だし巻き卵","お花の型で整えただし巻き卵","お花のだし巻き"],
+["味付け卵","お花の形に切った味付け卵","お花の味玉"],
+["きんぴらごぼう","星形の人参を散らしたきんぴらごぼう","お星さまきんぴら"],
+["れんこんのきんぴら","お花の形のれんこんのきんぴら","お花のれんこん"],
+["ほうれん草のごま和え","お花の人参を添えたほうれん草のごま和え","お花のごま和え"],
+["ブロッコリーのおかか和え","お花のハムを添えたブロッコリーのおかか和え","お花のブロッコリー"],
+["かぼちゃの甘煮","葉っぱの飾り切りのかぼちゃの甘煮","葉っぱのかぼちゃ"],
+["筑前煮","お花の人参の筑前煮","お花の筑前煮"],
+["人参のグラッセ","ハートの人参グラッセ","ハートの人参"],
+["ポテトサラダ","のりのお顔のうさぎさんポテトサラダ","うさぎポテサラ"],
+["マカロニサラダ","リボンの形のマカロニサラダ","リボンマカロニ"],
+["かぼちゃサラダ","まんまるに丸めたひよこかぼちゃサラダ","ひよこかぼちゃ"],
+["コールスロー","お花のハムをのせたコールスロー","お花のコールスロー"],
+["フライドポテト","お星さまの形のフライドポテト","星のポテト"],
+["ほうれん草とコーンのソテー","星形のハムが入ったほうれん草とコーンのソテー","お星さまソテー"],
+["パプリカのマリネ","お花の形のパプリカのマリネ","お花のパプリカ"],
+["ミニトマト","お花切りのミニトマト","お花のトマト"],
+["塩ゆでブロッコリー","星形チーズをのせたブロッコリーのツリー","ブロッコリーツリー"],
+["枝豆のピック","ハートのピックに刺した枝豆","ハートピックの枝豆"],
+["うずらの卵","のりのお顔のうずらの卵","にこにこうずら"],
+["うずらの卵","カレー色のお花のうずらの卵","お花のうずら"],
+["キャンディチーズ","のりのお顔のキャンディチーズ","にこにこチーズ"],
+["紅白かまぼこ","飾り切りのうさぎかまぼこ","うさぎかまぼこ"],
+["きゅうりの浅漬け","お花の形のきゅうりの浅漬け","お花のきゅうり"],
+["豆腐とわかめの味噌汁","お花のお麩を浮かべた豆腐とわかめの味噌汁","お花麩の味噌汁"],
+["豚汁","お花の人参の具だくさん豚汁","お花の豚汁"],
+["ミネストローネ","アルファベットパスタのミネストローネ","ABCミネストローネ"],
+["ポトフ","お花の人参を浮かべたポトフ","お花のポトフ"],
+["チキンクリームスープ","ハートの人参を浮かべたチキンクリームスープ","ハートのクリームスープ"],
+["カレースープ","星形の人参を浮かべたカレースープ","お星さまカレースープ"],
+["うさぎりんご","チェック模様の飾り切りりんご","チェックのりんご"],
+["うさぎりんご","葉っぱの飾り切りりんご","葉っぱのりんご"],
+["ぶどう","かわいいピックに刺したぶどう","ぶどうのピック"],
+["キウイ","ぎざぎざ切りのお花のキウイ","お花のキウイ"],
+["パイナップル","お星さまに型抜きしたパイナップル","星のパイナップル"],
+["カットフルーツ","お花に型抜きしたカットフルーツ","お花のフルーツ"],
+["スイートポテト","ハートの形のスイートポテト","ハートのスイートポテト"],
+["マドレーヌ","くまさんの形のマドレーヌ","くまさんマドレーヌ"],
+["チョコチップクッキー","ねこさんの形のチョコクッキー","ねこさんクッキー"],
+["フルーツゼリー","星形のフルーツが入ったゼリー","お星さまゼリー"]
+];
+{const n={};CUTE.forEach(([b,name,short])=>{const d=BASE.find(x=>x.short===b);if(!d)return;n[b]=(n[b]||0)+1;
+ BASE.push(Object.assign({},d,{id:d.id+'k'+n[b],bs:d.id,name,short,tags:d.tags.filter(t=>t!=='light').concat('o_ch',/ハート/.test(name)?['o_lv']:[]),kw:[...new Set([d.short,...d.kw])]}))})}
+const baseId=d=>d.bs||d.id;
 const FIL={
- r:[['fit','この弁当箱向き'],['rice','ご飯'],['oni','おにぎり'],['maki','いなり・巻き寿司'],['don','丼'],['men','麺'],['sand','パン'],['nopork','ハラル向け']],
- m:[['chicken','鶏肉'],['pork','豚肉'],['beef','牛肉'],['sea','魚介'],['eggsoy','卵・大豆'],['nofry','揚げ物以外'],['nopork','ハラル向け']],
- s:[['egg','卵焼き'],['veg','野菜'],['poti','ポテト・サラダ'],['ni','煮物'],['sea','魚介'],['nopork','ハラル向け']],
- g:[['veg','野菜'],['dairy','チーズ'],['chara','キャラ弁向き'],['nopork','ハラル向け']],
- j:[['miso','味噌汁'],['soup','スープ'],['big','具だくさん'],['nopork','ハラル向け']],
- d:[['fruit','果物'],['sweet','お菓子']],
+ r:[['chara','キャラ弁'],['fit','この弁当箱向き'],['rice','ご飯'],['oni','おにぎり'],['maki','いなり・巻き寿司'],['don','丼'],['men','麺'],['sand','パン'],['nopork','ハラル向け']],
+ m:[['chara','キャラ弁'],['chicken','鶏肉'],['pork','豚肉'],['beef','牛肉'],['sea','魚介'],['eggsoy','卵・大豆'],['nofry','揚げ物以外'],['nopork','ハラル向け']],
+ s:[['chara','キャラ弁'],['egg','卵焼き'],['veg','野菜'],['poti','ポテト・サラダ'],['ni','煮物'],['sea','魚介'],['nopork','ハラル向け']],
+ g:[['chara','キャラ弁'],['veg','野菜'],['dairy','チーズ'],['nopork','ハラル向け']],
+ j:[['chara','キャラ弁'],['miso','味噌汁'],['soup','スープ'],['big','具だくさん'],['nopork','ハラル向け']],
+ d:[['chara','キャラ弁'],['fruit','果物'],['sweet','お菓子']],
  b:[['tea','お茶・紅茶'],['cof','コーヒー'],['jui','ジュース'],['wat','水']]
 };
-const FP={fit:d=>fitR(d,P().mbox),rice:d=>['rice','taki'].includes(d.grp),sand:d=>['sand','pan'].includes(d.grp),nofry:d=>!d.tags.includes('fry'),chara:d=>hasS(d,'ch'),sweet:d=>!d.tags.includes('fruit'),nopork:d=>!d.tags.includes('pork')&&!d.tags.includes('alc')};
+const FP={fit:d=>fitR(d,P().mbox),rice:d=>['rice','taki'].includes(d.grp),sand:d=>['sand','pan'].includes(d.grp),nofry:d=>!d.tags.includes('fry'),chara:d=>hasS(d,'ch')||hasS(d,'lv'),sweet:d=>!d.tags.includes('fruit'),nopork:d=>!d.tags.includes('pork')&&!d.tags.includes('alc')};
 ['oni','maki','don','men','egg','poti','ni','miso','soup','tea','cof','jui','wat'].forEach(k=>FP[k]=d=>d.grp===k);
 const hasS=(d,s)=>d.tags.includes('t_'+s)||d.tags.includes('o_'+s);
 const onlyOf=d=>d.tags.filter(t=>t.startsWith('o_')).map(t=>t.slice(2));
@@ -1190,7 +1426,7 @@ const fitR=(d,box)=>!d.grp||!BOXES[box]||BOXES[box].r.includes(d.grp);
 const fitB=(d,dr)=>d.custom||d.tags.includes(dr);
 
 const KEY='bento-gen-v1',KKEY='kondate-gen-v1',NONE='none';
-let pendSlot=null,S=null,ALL=[],DM=new Map(),tab='bento',ctx=null,pend=null,pendAdd=false,tt=0,hist=[],lastMiss=[],tmode=false,etext={};
+let rqv='',pendSlot=null,S=null,ALL=[],DM=new Map(),tab='bento',ctx=null,pend=null,pendAdd=false,tt=0,hist=[],lastMiss=[],tmode=false,etext={};
 const sigOf=pl=>[pl.mbox,pl.vol,pl.n,pl.drink,JSON.stringify(pl.deco)].join('/')+':'+pl.meal.map(x=>x.id||'').join(',');
 const edOf=pl=>{const e=etext[pl.id];return e&&e.sig===sigOf(pl)?e:null};
 const outText=pl=>{const e=edOf(pl);return e?e.text:wrap(text(pl))};
@@ -1210,12 +1446,11 @@ const TIPS={
  chars:['キャラ','プロットごとに登録できます。タップで選んだキャラの好物が出やすくなり、苦手なものは出なくなります。何人でも選べます。'],
  vol:['量','「少食」は品数もご飯も控えめ、「食べ盛り」はご飯大盛りでおかずも多めです。「みんなで」にすると人数を選べて、お重やバスケットに詰めるお弁当になります。'],
  box:['弁当箱','選んだ弁当箱に合う主食とおかずの数で作ります。保温ランチジャーとスープジャーには汁物が付きます。「おまかせ」にすると、量に合わせて選びます。'],
- pat:['箱の柄','弁当箱の柄と色です。「おまかせ」以外を選ぶと固定され、包みやお箸もなるべく合う柄になります。曲げわっぱや竹皮は、バンドやリボンの柄になります。'],
- cute:['かわいさ','「ひかえめ」は無地やシンプルな柄が中心で、顔つきのおかずは出ません。「とびきり」はハートや動物のおかずが増えて、飾りもたくさん付きます。'],
- deco:['かわいさ','タップすると、柄・色・包み・飾りを自由に変えられます。飾りは自分の言葉でも書けます。鍵マークで固定したものは、作り直しても変わりません。'],
+ cute:['かわいさ','「ひかえめ」は無地やシンプルな柄が中心で、キャラ弁のおかずは出ません。「かわいい」はキャラ弁のおかずがほどよく混ざり、「とびきり」はほとんどがキャラ弁になって、飾りもたくさん付きます。'],
+ deco:['柄と飾り','行か、上の絵をタップすると、弁当箱の種類・柄・色・包み・飾りを自由に変えられます。弁当箱を替えてもおかずはそのままで、箱に合わない主食や汁物だけ入れ替わります。曲げわっぱはバンドの柄になり、竹皮の包みには柄が付きません。飾りは自分の言葉でも書けます。鍵マークで固定したものは、作り直しても変わりません。'],
  style:['系統・場面','和風・洋風・中華は、その系統のおかずが中心になります。場面を選ぶと、その日に合うおかずや柄、飾りが出やすくなります。'],
- drink:['飲み物','「水筒」は家で入れて持っていくもので、スポーツドリンクや炭酸のときは、それぞれに対応した水筒になります。水筒の色はここで、柄は図の水筒をタップして選べます。「ペットボトル」は途中で買って持っていくものです。「なし」にもできます。'],
- req:['リクエスト','キャラに頼まれたおかずを入れます。「唐揚げ、甘い卵焼き、いちご」のように読点で区切ると、まとめて固定して、残りをおまかせで埋めます。'],
+ drink:['飲み物','「水筒」は家で入れて持っていくもので、スポーツドリンクや炭酸のときは、それぞれに対応した水筒になります。水筒の色と柄は、図の水筒をタップして選べます。「ペットボトル」は途中で買って持っていくものです。「なし」にもできます。'],
+ req:['リクエスト','キャラに頼まれたおかずがあれば入れます。「唐揚げ、甘い卵焼き、いちご」のように読点で区切って「お弁当を作る」を押すと、そのおかずを固定して、残りをおまかせで埋めます。'],
  meal:['入れ替えと固定','おかずをタップすると入れ替えられます（図の中をタップしてもOK）。鍵マークで固定したものは、作り直しても変わりません。右上の鉛筆マークで、コピーされる形のまま全文を直せます。'],
   likes:['好物と苦手','料理名の一部で判定します（例：卵焼き、鮭、ピーマン）。お弁当の画面でキャラを選ぶと反映されます。'],
  saved:['保存したお弁当','お弁当の画面の「お弁当を保存」で追加できます。プロットごとに分かれていて、「コピー」でそのまま貼り付けられます。メモも残せます。'],
@@ -1245,7 +1480,7 @@ function bestMatch(term,pl){
 function request(txt){
  const pl=P(),terms=String(txt||'').split(/[、,，・\n]+|\s+/).map(x=>x.trim()).filter(Boolean);
  if(!terms.length){toast('料理名を入れてください');return}
- snap();const miss=[];
+ snap();rqv='';tmode=false;const miss=[];
  for(const w of terms){const d=bestMatch(w,pl);if(d)addLocked(d.id);else miss.push(w)}
  fill();lastMiss=miss;commit();
  toast(miss.length?`${terms.length-miss.length}品を入れました`:`${terms.length}品を入れて、残りをおまかせしました`,true);
@@ -1300,11 +1535,11 @@ function pickBox(pl){
  return pickW(o.filter(x=>x.w>0));
 }
 function choose(pl,c,ds,exclude,prev){
- const act=pl.chars.filter(x=>pl.active.includes(x.id)),box=pl.mbox,used=new Set(ds.map(d=>d.id)),grps=new Set(ds.filter(d=>d.cat!=='r').map(d=>d.grp).filter(Boolean));
+ const act=pl.chars.filter(x=>pl.active.includes(x.id)),box=pl.mbox,used=new Set(ds.map(baseId)),grps=new Set(ds.filter(d=>d.cat!=='r').map(d=>d.grp).filter(Boolean));
  const bad=d=>act.some(x=>x.dislikes.concat(x.ng).some(k=>matchKw(d,k)));
  const prot=['beef','pork','chicken','sea'],usedP=prot.filter(t=>ds.some(d=>d.tags.includes(t))),cols=new Set(ds.map(d=>d.col)),miss=PCOLS.filter(k=>!cols.has(k)),fry=ds.filter(d=>d.tags.includes('fry')).length;
  const lead=ds.find(d=>d.cat==='r'&&d.style!=='共通'),st=isScn(pl.style)?'':pl.style;
- let o=ALL.filter(d=>d.cat===c&&!used.has(d.id)&&d.id!==exclude&&!bad(d)&&(!onlyOf(d).length||onlyOf(d).includes(pl.style)||(pl.cute!=='low'&&!isScn(pl.style)&&!onlyOf(d).includes('hn'))));
+ let o=ALL.filter(d=>d.cat===c&&!used.has(baseId(d))&&d.id!==exclude&&!bad(d)&&(!onlyOf(d).length||onlyOf(d).includes(pl.style)||(pl.cute!=='low'&&!onlyOf(d).includes('hn'))));
  if(c==='r'){const f=o.filter(d=>fitR(d,box));if(f.length)o=f}
  if(c==='b')o=o.filter(d=>fitB(d,pl.drink));
  if(c==='j'&&box==='soup'){const f=o.filter(d=>d.tags.includes('big')||d.grp==='soup');if(f.length)o=f}
@@ -1314,10 +1549,10 @@ function choose(pl,c,ds,exclude,prev){
   let w=1;
   if(st)w*=d.style===st?6:d.style==='共通'?1.2:(c==='g'||c==='d'||c==='b')?.5:.06;
   else if(lead&&c!=='r')w*=d.style===lead.style?2.5:d.style==='共通'?1.5:.5;
-  if(isScn(pl.style))w*=onlyOf(d).includes(pl.style)?9:hasS(d,pl.style)?5:.7;
-  else if(onlyOf(d).length)w*=pl.cute==='high'?6:1.3;
-  else if(hasS(d,'ch')||hasS(d,'lv'))w*=pl.cute==='high'?3:pl.cute==='low'?.6:1.5;
-  if(pl.cute==='high'&&isScn(pl.style)&&(hasS(d,'ch')||hasS(d,'lv')))w*=2;
+  const own=onlyOf(d).includes(pl.style);
+  if(isScn(pl.style))w*=own?9:hasS(d,pl.style)?5:.7;
+  if(onlyOf(d).length&&!own)w*=pl.cute==='high'?7:1.2;
+  else if(!onlyOf(d).length&&(hasS(d,'ch')||hasS(d,'lv')))w*=pl.cute==='high'?3:pl.cute==='low'?.6:1.5;
   if(act.some(x=>x.likes.some(k=>matchKw(d,k))))w*=7;
   if(prev.has(d.id))w*=.15;
   if('msgd'.includes(c)&&miss.includes(d.col))w*=2.2;
@@ -1357,7 +1592,7 @@ function boxName(pl,ds){
  const b=BOXES[pl.mbox];if(!b)return '';
  const rice=(ds||[]).some(d=>d.cat==='r'&&['rice','taki','don','omu'].includes(d.grp)),x=pl.deco.box;
  const nt=pl.vol==='group'?[pl.n+'人分']:pl.vol==='light'?['小さめ',rice&&'ご飯少なめ']:pl.vol==='heavy'?['大きめ',rice&&'ご飯大盛り']:[],s=nt.filter(Boolean).join('・');
- return (x.p==='muji'?(b.nat?'':DCOL[x.c].a):dn(x)+(b.k||'の'))+b.n+(s?`（${s}）`:'');
+ return (b.plain?'':x.p==='muji'?(b.nat?'':DCOL[x.c].a):dn(x)+(b.k||'の'))+b.n+(s?`（${s}）`:'');
 }
 const fizzy=d=>/炭酸|ソーダ|サイダー|コーラ|ジンジャーエール|スカッシュ|スパークリング/.test(d.name),sporty=d=>/スポーツドリンク|スポドリ|経口補水/.test(d.name);
 const forWhat=d=>sporty(d)?'スポーツドリンク対応の':fizzy(d)?'炭酸対応の':'';
@@ -1382,13 +1617,13 @@ function boxPic(pl,ds){
  const tiers=T.map(([sh,cs])=>{
   const it=xs.filter(o=>cs.includes(o.x.c)&&!done.has(o.i));it.forEach(o=>done.add(o.i));if(!it.length)return '';
   const main=it.filter(o=>o.x.c==='r'||o.x.c==='j'),rest=it.filter(o=>!main.includes(o));
-  if(/^r/.test(sh)&&it.length>1)sh='half';return `<div class="tier ${sh}">${main.map(o=>cell(o,true)).join('')}${rest.length?`<div class="rest">${rest.map(o=>cell(o)).join('')}</div>`:''}</div>`}).join('');
- const b1=xs.find(o=>o.x.c==='b'),side=xs.filter(o=>!done.has(o.i)&&o!==b1).map(o=>`<button data-act="swap" data-i="${o.i}">${o.x.c==='b'?ICO[pl.drink==='pet'?'pet':'flask']:ICO.cup}<span><small>${o.x.c==='b'?(pl.drink==='pet'?'買っていく':forWhat(o.d)+'水筒'):'別の容器'}</small>${esc(o.d.short)}</span></button>`).join('');
- return `<div class="bxw">${lidPic(pl,ds)}<p class="sh">ふたを開けると</p><div class="bx" style="${b.nat?'--boxc:'+b.c:'--boxc:'+DCOL[pl.deco.box.c].h+';--boxp:'+patBg(pl.deco.box)}">${tiers}</div>${side?`<div class="side">${side}</div>`:''}</div>`;
+  if(/^r/.test(sh)&&it.length>1)sh='half';return `<div class="tier ${sh}${b.plain?" bamboo":b.wood?" wood":b.weave?" weave":""}">${main.map(o=>cell(o,true)).join('')}${rest.length?`<div class="rest">${rest.map(o=>cell(o)).join('')}</div>`:''}</div>`}).join('');
+ const b1=xs.find(o=>o.x.c==='b'),sw=xs.filter(o=>o.x.c==='d'&&!done.has(o.i)),cp=b.plain&&pl.deco.wrap.k?pl.deco.wrap:pl.deco.box,cup=sw.length?`<div class="tier cup" style="--boxc:${DCOL[cp.c].h};--boxp:${patBg(cp)}">${sw.map(o=>cell(o).replace('">'+esc(o.d.short),'"><span><small>デザート</small>'+esc(o.d.short)+'</span>')).join('')}</div>`:'',side=xs.filter(o=>!done.has(o.i)&&o!==b1&&!sw.includes(o)).map(o=>`<button data-act="swap" data-i="${o.i}">${o.x.c==='b'?ICO[pl.drink==='pet'?'pet':'flask']:ICO.cup}<span><small>${o.x.c==='b'?(pl.drink==='pet'?'買っていく':forWhat(o.d)+'水筒'):'別の容器'}</small>${esc(o.d.short)}</span></button>`).join('');
+ return `<div class="again"><button class="ol" data-act="roll" data-here="1">もう一度作る</button><button class="ol" data-act="droll">柄と飾りだけ変える</button></div><div class="bxw">${lidPic(pl,ds)}<p class="sh">${b.plain?'包みを開くと':b.weave?'中をのぞくと':'ふたを開けると'}</p><div class="bx" style="${b.nat?'--boxc:'+b.c:'--boxc:'+DCOL[pl.deco.box.c].h+';--boxp:'+patBg(pl.deco.box)}">${tiers}${cup}</div>${side?`<div class="side">${side}</div>`:''}<p class="taph">絵をタップすると、箱・柄・飲み物を変えられます</p></div>`;
 }
 const PEN='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 3L8 18.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 7l3.500 3.500" stroke="currentColor" stroke-width="2"/></svg>',CHK='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function decoList(pl){
- return Object.keys(DROW).filter(k=>k!=='flask'||DROW.flask[1](pl)).map(k=>{const x=pl.deco[k],v=k==='box'?dn(x):DROW[k][1](pl);
+ return Object.keys(DROW).filter(k=>k!=='flask'||DROW.flask[1](pl)).map(k=>{const x=pl.deco[k],v=k==='box'?boxName(pl,pl.meal.map(y=>DM.get(y.id)).filter(Boolean)):DROW[k][1](pl);
   return `<li class="${x.lk?'lkd':''}"><button class="it" data-act="dedit" data-k="${k}"><span class="cat c-d">${DROW[k][0]}</span><span class="nm">${v?esc(v):'<span class="muted">なし</span>'}</span></button><button class="lk${x.lk?' on':''}" data-act="dlock" data-k="${k}" aria-pressed="${!!x.lk}" aria-label="${DROW[k][0]}を固定">${LOCK(x.lk)}</button></li>`}).join('');
 }
 function mealCard(pl){
@@ -1404,9 +1639,9 @@ function mealCard(pl){
  const tx=tmode&&r?outText(pl):'';
  const body=ed?`<div class="edn"><span>テキストで編集した内容を表示しています。元に戻すと、図や入れ替えがまた使えます</span><button class="txt" data-act="tmode">続けて編集</button><button class="txt" data-act="edreset">元に戻す</button></div><p class="edtx">${esc(unwrap(ed.text))}</p>`
   :`${r?boxPic(pl,r.ds):''}<ul class="items">${li}</ul><div class="cacts one"><button class="dash" data-act="addslot">＋ 品を追加</button></div>
- ${r?`<p class="sh">かわいさ${TIP('deco')}</p><ul class="items">${decoList(pl)}</ul><div class="cacts one"><button class="ol" data-act="droll">おかずはそのまま、かわいさだけ変える</button></div>`:''}${nut}`;
+ ${r?`<p class="sh">柄と飾り${TIP('deco')}</p><ul class="items">${decoList(pl)}</ul>`:''}${nut}`;
  return `<article class="meal on"><header><h2>お弁当${TIP('meal')}</h2><span class="hr">${r?`<button class="pen${tmode?' on':''}" data-act="tmode" aria-pressed="${tmode}" aria-label="${tmode?'テキスト編集を終える':'テキストで編集する'}">${tmode?CHK:PEN}</button>`:''}</span></header>
- ${tx?`<div class="pvw"><textarea class="pv" id="pv" rows="${tx.split('\n').length+1}" aria-label="お弁当のテキスト（編集できます）">${esc(tx)}</textarea></div>`:`<div class="req"><div class="rlab"><label for="rq">キャラからのリクエスト</label>${TIP('req')}</div><div class="reqrow"><input class="rq" id="rq" placeholder="例：唐揚げ、甘い卵焼き" autocomplete="off" enterkeyhint="done"><button class="sec" data-act="req">入れる</button></div>${miss}</div>
+ ${tx?`<div class="pvw"><textarea class="pv" id="pv" rows="${tx.split('\n').length+1}" aria-label="お弁当のテキスト（編集できます）">${esc(tx)}</textarea></div>`:`${miss}
  ${body}
  <div class="acts cfoot dk"><button class="pri" data-act="copy"${r?'':' disabled'}>このお弁当をコピー</button><button class="ol" data-act="save"${r?'':' disabled'}>お弁当を保存</button><button class="txt" data-act="clear">クリア</button></div>`}</article>`;
 }
@@ -1422,10 +1657,10 @@ const VIEWS={
   ${isNone(pl)?'':`<div class="prow"><span class="lab">キャラ${TIP('chars')}</span><div class="chips">${chips}</div></div>`}
   <div class="prow"><span class="lab">量${TIP('vol')}</span><div>${sg('volSet',pl.vol,VOLS)}${pl.vol==='group'?`<div class="ppl"><label for="nSel">人数</label><select id="nSel" class="zsel">${op(String(pl.n),[2,3,4,5,6,7,8].map(n=>[String(n),n+'人']))}</select></div>`:''}</div></div>
   <div class="prow"><span class="lab">弁当箱${TIP('box')}</span><div><select id="boxSel" class="zsel" aria-label="弁当箱を選ぶ">${op(pl.box,[['','おまかせ']].concat(boxList(pl.vol).map(k=>[k,BOXES[k].n])))}</select></div></div>
-  <div class="prow"><span class="lab">箱の柄${TIP('pat')}</span><div class="rowc"><select id="patSel" class="zsel" aria-label="弁当箱の柄を選ぶ">${op(pl.deco.box.lk?pl.deco.box.p:'',[['','おまかせ']].concat(Object.keys(PATS).map(k=>[k,PATS[k].n])))}</select>${pl.deco.box.lk?`<select id="colSel" class="zsel" aria-label="弁当箱の色を選ぶ">${op(pl.deco.box.c,Object.keys(DCOL).map(k=>[k,DCOL[k].n]))}</select>`:''}</div></div>
   <div class="prow"><span class="lab">かわいさ${TIP('cute')}</span><div>${sg('cuteSet',pl.cute,[['low','ひかえめ'],['','かわいい'],['high','とびきり']])}</div></div>
   <div class="prow"><span class="lab">系統・場面${TIP('style')}</span><div><select id="styleSel" class="zsel" aria-label="系統や場面を選ぶ"><optgroup label="系統">${op(pl.style,STY)}</optgroup><optgroup label="場面">${op(pl.style,SCN)}</optgroup></select></div></div>
-  <div class="prow"><span class="lab">飲み物${TIP('drink')}</span><div>${sg('drSet',pl.drink,DRINKS)}${pl.drink==='flask'?`<div class="ppl"><label for="flSel">水筒の色</label><select id="flSel" class="zsel">${op(pl.deco.flask.lk?pl.deco.flask.c:'',[['','おまかせ']].concat(Object.keys(DCOL).map(k=>[k,DCOL[k].n])))}</select></div>`:''}</div></div>
+  <div class="prow"><span class="lab">飲み物${TIP('drink')}</span><div>${sg('drSet',pl.drink,DRINKS)}</div></div>
+  <div class="prow"><span class="lab"><label for="rq">リクエスト</label>${TIP('req')}</span><div class="rqw"><input class="rq" id="rq" value="${esc(rqv)}" placeholder="例：唐揚げ、甘い卵焼き" autocomplete="off" enterkeyhint="go"></div></div>
   <div class="pregen"><div class="regen one"><button class="sec" data-act="roll"><b>お弁当を作る</b><small>固定したおかずは残す</small></button></div></div>
   </section>
   <div class="meals one">${mealCard(pl)}</div></div>`;
@@ -1525,7 +1760,7 @@ function openGuide(){openM(`<div class="guide">
 <p class="sh">基本の使い方</p>
 <ol class="gsteps">
 <li><b>量と弁当箱を選ぶ</b><span>少食・ふつう・食べ盛り・みんなで、の4つ。「みんなで」は<mark>2〜8人</mark>から選べて、三段重やピクニックバスケットになります。</span></li>
-<li><b>かわいさを決める</b><span><mark>いちご柄、ねこ柄、小悪魔柄</mark>など18種類の柄と10色。包みや飾り、お箸の柄もそろいます。</span></li>
+<li><b>かわいさを決める</b><span><mark>いちご柄、ねこ柄、小悪魔柄</mark>など18種類の柄と、イメージカラーも探せる18色。包みや飾り、お箸の柄もそろいます。</span></li>
 <li><b>飲み物の持っていき方を選ぶ</b><span><mark>家で入れる水筒</mark>か、<mark>途中で買うペットボトル</mark>か。「なし」にもできます。</span></li>
 <li><b>お弁当を作る</b><span>頼まれたおかずは「リクエスト」に入れると固定されます。<mark>タップで入れ替え、鍵マークで固定</mark>できます。</span></li>
 <li><b>コピーして貼る</b><span>画面下の「お弁当をコピー」で、<mark>~~~で囲んだ文章</mark>がコピーされます。</span></li>
@@ -1561,7 +1796,7 @@ function openPick(i,add){
 function mlist(){
  if(!ctx||!$('#mlist'))return;
  const pl=P(),c=ctx.add||pl.meal[ctx.i].c,cur=ctx.add?null:DM.get(pl.meal[ctx.i].id),q=($('#mq')||{}).value||'';
- const score=d=>(c==='r'&&fitR(d,pl.mbox)?4:0)+(cur&&d.grp&&d.grp===cur.grp?2:0)+(pl.style&&(d.style===pl.style||hasS(d,pl.style))?3:0);
+ const score=d=>(c==='r'&&fitR(d,pl.mbox)?4:0)+(cur&&baseId(d)===baseId(cur)?9:cur&&d.grp&&d.grp===cur.grp?2:0)+(pl.style&&(d.style===pl.style||hasS(d,pl.style))?3:0);
  const inCat=ALL.filter(d=>d.cat===c&&usable(d,pl)),fp=k=>FP[k]||(d=>d.tags.includes(k));
  const avail=(FIL[c]||[]).filter(([k])=>inCat.some(fp(k))&&(k!=='nopork'||inCat.some(d=>d.tags.includes('pork')))),mf=ctx.mf||'';
  $('#mfil').innerHTML=avail.length?[['','すべて'],...avail].map(([k,l])=>`<button class="chip${mf===k?' on':''}" data-act="mf" data-id="${k}" aria-pressed="${mf===k}">${l}</button>`).join(''):'';
@@ -1636,23 +1871,44 @@ function setAnd(k,v,msg){const pl=P();if(pl[k]===v)return;const old=pl[k];snap()
  if(k==='n'&&tplFor(Object.assign({},pl,{n:v}),pl.mbox).length!==tplFor(Object.assign({},pl,{n:old}),pl.mbox).length)fill();
  if(k==='drink'){if(v==='none')pl.meal=pl.meal.filter(x=>x.c!=='b');else{pl.meal=pl.meal.filter(x=>x.c!=='b'||fitB(DM.get(x.id),v));if(!pl.meal.some(x=>x.c==='b')){const x={c:'b',id:null,lk:false};pl.meal.push(x);fill([x])}}}
  lastMiss=[];commit();toast(msg,true)}
-function dsum(k){const x=P().deco[k];return k==='box'?dn(x):DROW[k][1](P())||'なし'}
+function dsum(k){const pl=P();return k==='box'?boxName(pl,pl.meal.map(x=>DM.get(x.id)).filter(Boolean)):DROW[k][1](P())||'なし'}
 function openDeco(k){
  const pl=P(),x=pl.deco[k],pk=k==='box'?'':k;ctx={dk:k};
  const ch=(f,cur,a,sw)=>`<div class="dch">${a.map(([v,l])=>`<button class="chip${cur===v?' on':''}" data-act="dset" data-f="${f}" data-id="${v}" aria-pressed="${cur===v}">${sw?sw(v):''}${esc(l)}</button>`).join('')}</div>`;
- const cs=()=>`<p class="dl">色</p>${ch('c',x.c,Object.keys(DCOL).map(v=>[v,DCOL[v].n]),v=>`<i class="sw" style="background:${DCOL[v].h}"></i>`)}`;
- const ps=c=>`<p class="dl">柄</p>${ch('p',x.p,Object.keys(PATS).map(v=>[v,PATS[v].n]),v=>`<i class="sw" style="background:${patBg({c,p:v},.62)},${DCOL[c].h}"></i>`)}`;
+ const cs=()=>`<p class="dl">色</p>${CGRP.map((g,i)=>`<p class="dg">${g}</p>${ch('c',x.c,Object.keys(DCOL).filter(v=>DCOL[v].g===i).map(v=>[v,DCOL[v].n]),v=>`<i class="sw" style="background:${DCOL[v].h}"></i>`)}`).join('')}`;
+ const ps=c=>`<p class="dl">柄</p>${ch('p',x.p,Object.keys(PATS).map(v=>[v,PATS[v].n]),v=>`<i class="sw" style="background:${patBg({c,p:v},.6)},${DCOL[c].h}"></i>`)}`;
  let h='';
- if(k==='box'||k==='flask')h=cs()+ps(x.c);
+ if(k==='box')h=`<p class="dl">種類</p>${ch('box',pl.mbox,boxList(pl.vol).map(v=>[v,BOXES[v].n]))}${BOXES[pl.mbox].plain?'':cs()+ps(x.c)}`;
+ else if(k==='flask'){
+  const cur=(pl.meal.find(y=>y.c==='b')||{}).id,al=ALL.filter(d=>d.cat==='b'&&fitB(d,'flask')),G=[['お茶',d=>d.grp==='tea'],['コーヒー・水',d=>['cof','wat'].includes(d.grp)],['ジュース・炭酸',d=>d.grp==='jui'],['追加した飲み物',d=>!['tea','cof','wat','jui'].includes(d.grp)]];
+  h=`<p class="dl">中身</p>${G.map(([n,f])=>[n,al.filter(f)]).filter(g=>g[1].length).map(([n,l])=>`<p class="dg">${n}</p>${ch('drk',cur,l.map(d=>[d.id,d.short]),v=>`<i class="sw dr" style="background:${COL[DM.get(v).col]||COL.br}"></i>`)}`).join('')}`+cs()+ps(x.c)}
  else if(k==='wrap')h=`<p class="dl">種類</p>${ch('k',x.k,WRAPS.map(v=>[v,v||'なし']))}${x.k?cs()+ps(x.c):''}`;
- else if(k==='cut')h=`<p class="dl">種類</p>${ch('k',x.k,CUTS.map(v=>[v,v||'なし']))}${x.k?ps('white').replace('>柄<',DISP(x.k)?'>袋の柄<':'>柄<'):''}`;
+ else if(k==='cut')h=`<p class="dl">種類</p>${ch('k',x.k,CUTS.map(v=>[v,v||'なし']))}${x.k?ps('white'):''}`;
  else if(k==='orn')h=`<p class="dl">飾り（いくつでも）</p><div class="dch">${ORN.map(o=>o[0]).concat(x.v.filter(v=>!ORN.some(o=>o[0]===v))).map(v=>`<button class="chip${x.v.includes(v)?' on':''}" data-act="dorn" data-id="${esc(v)}" aria-pressed="${x.v.includes(v)}">${esc(v)}</button>`).join('')}</div><div class="reqrow"><input id="ofree" maxlength="40" placeholder="自分で書く　例：推し色のピック" aria-label="飾りを自分で書く"><button class="sec" data-act="dornadd">足す</button></div>`;
  const top=($('#dbody')||{}).scrollTop||0;
- openM(`<div class="pk"><div class="pkh"><h3>${DROW[k][0]}</h3><div class="dpv">${k==='box'||k==='wrap'||k==='flask'?`<i class="sw xl" style="background:${k==='wrap'&&!x.k?'none':patBg(x)+','+DCOL[x.c].h}"></i>`:''}<b>${esc(dsum(k))}</b></div></div><div id="dbody">${h}</div><div class="pkf"><button class="pri" data-act="mclose">決定</button></div></div>`,'sheet');
+ openM(`<div class="pk"><div class="pkh"><h3>${DROW[k][0]}</h3><div class="dpv">${k==='box'&&!BOXES[pl.mbox].plain||k==='wrap'||k==='flask'?`<i class="sw xl" style="background:${k==='wrap'&&!x.k?'none':patBg(x)+','+DCOL[x.c].h}"></i>`:''}<b>${esc(k==='flask'?itemName(pl,DM.get((pl.meal.find(y=>y.c==='b')||{}).id)||{cat:'',name:dsum(k)}):dsum(k))}</b></div></div><div id="dbody">${h}</div><div class="pkf"><button class="pri" data-act="mclose">決定</button></div></div>`,'sheet');
  $('#dbody').scrollTop=top;
 }
-function dch(f){const pl=P(),k=ctx&&ctx.dk;if(!k)return;if(!ctx.sn)snap();f(pl.deco[k]);pl.deco[k].lk=true;const top=$('#dbody').scrollTop;commit();openDeco(k);ctx.sn=true;$('#dbody').scrollTop=top}
-const rnd1=a=>a[Math.floor(Math.random()*a.length)];
+// 弁当箱だけを替える。おかずはそのまま、入らない主食と汁物だけ直す
+function boxTo(id){
+ const pl=P();if(!ctx||pl.mbox===id||!boxList(pl.vol).includes(id))return;
+ if(!ctx.sn)snap();const m0=ctx.m0||pl.meal.map(x=>({...x})),b0=ctx.b0||pl.mbox,js=k=>BOXES[k].t.some(t=>t[1].includes('j')),top=$('#dbody').scrollTop;
+ pl.box=pl.mbox=id;pl.meal=m0.map(x=>({...x}));
+ if(id!==b0){
+  if(js(b0)&&!js(id))pl.meal=pl.meal.filter(x=>x.c!=='j'||x.lk);
+  const t=pl.meal.filter(x=>x.c==='r'&&!x.lk&&DM.has(x.id)&&!fitR(DM.get(x.id),id));
+  if(js(id)&&!pl.meal.some(x=>x.c==='j')){const x={c:'j',id:null,lk:false};pl.meal.push(x);t.push(x)}
+  if(t.length)fill(t);ordSort(pl.meal);
+ }
+ commit();openDeco('box');Object.assign(ctx,{sn:true,m0,b0});$('#dbody').scrollTop=top;
+}
+function drinkTo(id){
+ const pl=P(),x=pl.meal.find(y=>y.c==='b'),d=DM.get(id);if(!ctx||!x||!d||d.cat!=='b')return;
+ if(!ctx.sn)snap();x.id=id;x.lk=true;const top=$('#dbody').scrollTop;commit();openDeco('flask');ctx.sn=true;$('#dbody').scrollTop=top;
+}
+function dch(f){const pl=P(),k=ctx&&ctx.dk;if(!k)return;if(!ctx.sn)snap();f(pl.deco[k]);pl.deco[k].lk=true;const top=$('#dbody').scrollTop;const {m0,b0}=ctx;commit();openDeco(k);Object.assign(ctx,{sn:true,m0,b0});$('#dbody').scrollTop=top}
+// 作ったあと、できあがりの絵まで画面を動かす
+function showBox(){const e=$('.meal');if(!e||matchMedia('(min-width:900px)').matches)return;const T=x=>x.getBoundingClientRect(),q=$('.bxw .taph'),ab=$('.abar'),room=(ab?T(ab).top:innerHeight)-8,c=[e,$('.meal .again'),$('.bxw')].filter(Boolean),y=T((q&&c.find(x=>T(q).top-T(x).top<=room))||(q?c[c.length-1]:e)).top+scrollY-8;window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function goPlot(id){S.cur=id;tmode=false;lastMiss=[];if(!P().meal.length)fill();commit()}
 document.addEventListener('click',e=>{
  if(e.target.id==='modal'){closeM();return}
@@ -1671,8 +1927,8 @@ document.addEventListener('click',e=>{
   case 'cuteSet':setAnd('cute',id,{low:'ひかえめにしました',high:'とびきりかわいくしました'}[id]||'かわいくしました');break;
   case 'dedit':openDeco(b.dataset.k);break;
   case 'dlock':{const x=pl.deco[b.dataset.k];snap();x.lk=!x.lk;commit();break}
-  case 'droll':snap();rollDeco(pl);commit();toast('かわいさを変えました',true);break;
-  case 'dset':dch(x=>{x[b.dataset.f]=id});break;
+  case 'droll':snap();rollDeco(pl);commit();toast('柄と飾りを変えました',true);break;
+  case 'dset':if(b.dataset.f==='box')boxTo(id);else if(b.dataset.f==='drk')drinkTo(id);else dch(x=>{x[b.dataset.f]=id});break;
   case 'dorn':dch(x=>{x.v=x.v.includes(id)?x.v.filter(v=>v!==id):x.v.concat(id).slice(0,8)});break;
   case 'dornadd':{const v=$('#ofree').value.trim();if(v)dch(x=>{if(!x.v.includes(v))x.v=x.v.concat(v).slice(-8)});break}
   case 'theme':S.theme=curTheme()==='dark'?'light':'dark';commit();break;
@@ -1681,9 +1937,8 @@ document.addEventListener('click',e=>{
   case 'mf':if(ctx){ctx.mf=id||'';mlist()}break;
   case 'edreset':delete etext[pl.id];S.etext=etext;commit();toast('編集前の文章に戻しました');break;
   case 'tmode':tmode=!tmode;render();if(tmode)toast('テキストで編集できます');break;
-  case 'req':request($('#rq').value);break;
   case 'snooze':S.snooze=Date.now();commit();break;
-  case 'roll':snap();fill();tmode=false;lastMiss=[];commit();toast('お弁当を作りました',true);break;
+  case 'roll':if(!b.dataset.here&&rqv.trim()){request(rqv);showBox();break}snap();fill();tmode=false;lastMiss=[];commit();toast('お弁当を作りました',true);if(!b.dataset.here)showBox();break;
   case 'clear':snap();pl.meal=[];lastMiss=[];commit();toast('クリアしました',true);break;
   case 'lock':{const x=pl.meal[i];if(x){snap();x.lk=!x.lk;commit()}break}
   case 'swap':if(pl.meal[i])openPick(i,null);break;
@@ -1720,14 +1975,11 @@ document.addEventListener('click',e=>{
   case 'plotDel':if(isNone(pl))break;ask(`「${pl.name}」を削除しますか？キャラや保存したお弁当も消えます。`,()=>{S.plots=S.plots.filter(x=>x.id!==pl.id);goPlot(NONE)});break;
  }
 });
-document.addEventListener('input',e=>{const el=e.target;if(el.id==='pv'){fitPv(el);const pl=P();etext[pl.id]={sig:sigOf(pl),text:el.value};S.etext=etext;store()}else if(el.id==='mq')mlist();else if(el.id==='dq')dlist()});
+document.addEventListener('input',e=>{const el=e.target;if(el.id==='pv'){fitPv(el);const pl=P();etext[pl.id]={sig:sigOf(pl),text:el.value};S.etext=etext;store()}else if(el.id==='rq')rqv=el.value;else if(el.id==='mq')mlist();else if(el.id==='dq')dlist()});
 document.addEventListener('change',e=>{
  const el=e.target,v=el.value;
  if(el.id==='styleSel')setAnd('style',v,`「${STYLES.find(x=>x[0]===v)[1]}」で作り直しました`);
  else if(el.id==='boxSel')setAnd('box',v,v?`${BOXES[v].n}に詰め直しました`:'弁当箱をおまかせにしました');
- else if(el.id==='patSel'){snap();const x=P().deco.box;if(v){x.p=v;x.lk=true;if(!PATS[v].c.includes(x.c))x.c=PATS[v].c[0]}else x.lk=false;rollDeco(P());commit();toast(v?`${PATS[v].n}にしました`:'柄をおまかせにしました',true)}
- else if(el.id==='colSel'){snap();P().deco.box.c=v;commit();toast(`${DCOL[v].n}にしました`,true)}
- else if(el.id==='flSel'){snap();const x=P().deco.flask;if(v){x.c=v;x.lk=true}else{x.lk=false;x.c=rnd1(Object.keys(DCOL))}commit();toast(v?`水筒を${DCOL[v].n}にしました`:'水筒の色をおまかせにしました',true)}
  else if(el.id==='nSel')setAnd('n',+v,`${v}人分にしました`);
  else if(el.id==='plotSel2'){if(v==='__new'){render();openPlot('new')}else goPlot(v)}
  else if(el.id==='dc')dlist();
@@ -1735,7 +1987,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!$('#modal').hidden)closeM();
- if(e.key==='Enter'&&!e.isComposing&&e.target.id==='rq'){e.preventDefault();request(e.target.value)}
+ if(e.key==='Enter'&&!e.isComposing&&e.target.id==='rq'){e.preventDefault();if(!e.target.value.trim())return;rqv=e.target.value;request(rqv);showBox()}
 });
 
 function boot(data){
