@@ -1734,9 +1734,10 @@ function openPrivacy(){openM(`<div class="guide">
 <p class="sh">1. 入力した情報の保存先</p>
 <p>プロット、キャラクター、お弁当、追加した料理などの入力内容は、利用者の端末のブラウザ（ローカルストレージ）の中にだけ保存されます。作者のサーバーや第三者に送信・保存されることはありません。</p>
 <p class="sh">2. 集める情報</p>
-<p>本ツールは、会員登録やログインの機能を持たず、氏名・メールアドレスなどの個人情報を集めません。アクセス解析ツールや広告も使用していません。</p>
+<p>本ツールは、会員登録やログインの機能を持たず、氏名・メールアドレスなどの個人情報を集めません。どのページが何回見られたかを知るために、アクセス計測サービス「GoatCounter」を利用しています。入力した内容は送信しません。広告は使用していません。</p>
 <p class="sh">3. 外部サービスの利用</p>
 <ul class="glist">
+<li>アクセス計測の際、見たページ、リンク元、画面の大きさ、ブラウザの種類などの情報が GoatCounter に送信されます。</li>
 <li>文字の表示に Google Fonts を利用しています。フォントの読み込みの際、IPアドレスなどの情報が Google に送信されることがあります。</li>
 <li>本ツールを公開しているサーバーでは、ホスティング事業者によってアクセス記録（IPアドレス、閲覧日時など）が自動で保存される場合があります。</li>
 <li>本ツール内の外部リンク先での情報の取り扱いは、各サービスの規定に従います。</li>
@@ -1907,8 +1908,6 @@ function drinkTo(id){
  if(!ctx.sn)snap();x.id=id;x.lk=true;const top=$('#dbody').scrollTop;commit();openDeco('flask');ctx.sn=true;$('#dbody').scrollTop=top;
 }
 function dch(f){const pl=P(),k=ctx&&ctx.dk;if(!k)return;if(!ctx.sn)snap();f(pl.deco[k]);pl.deco[k].lk=true;const top=$('#dbody').scrollTop;const {m0,b0}=ctx;commit();openDeco(k);Object.assign(ctx,{sn:true,m0,b0});$('#dbody').scrollTop=top}
-// 作ったあと、できあがりの絵まで画面を動かす
-function showBox(){const e=$('.meal');if(!e||matchMedia('(min-width:900px)').matches)return;const T=x=>x.getBoundingClientRect(),q=$('.bxw .taph'),ab=$('.abar'),room=(ab?T(ab).top:innerHeight)-8,c=[e,$('.meal .again'),$('.bxw')].filter(Boolean),y=T((q&&c.find(x=>T(q).top-T(x).top<=room))||(q?c[c.length-1]:e)).top+scrollY-8;window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function goPlot(id){S.cur=id;tmode=false;lastMiss=[];if(!P().meal.length)fill();commit()}
 document.addEventListener('click',e=>{
  if(e.target.id==='modal'){closeM();return}
@@ -1938,7 +1937,7 @@ document.addEventListener('click',e=>{
   case 'edreset':delete etext[pl.id];S.etext=etext;commit();toast('編集前の文章に戻しました');break;
   case 'tmode':tmode=!tmode;render();if(tmode)toast('テキストで編集できます');break;
   case 'snooze':S.snooze=Date.now();commit();break;
-  case 'roll':if(!b.dataset.here&&rqv.trim()){request(rqv);showBox();break}snap();fill();tmode=false;lastMiss=[];commit();toast('お弁当を作りました',true);if(!b.dataset.here)showBox();break;
+  case 'roll':if(!b.dataset.here&&rqv.trim()){request(rqv);break}snap();fill();tmode=false;lastMiss=[];commit();toast('お弁当を作りました',true);break;
   case 'clear':snap();pl.meal=[];lastMiss=[];commit();toast('クリアしました',true);break;
   case 'lock':{const x=pl.meal[i];if(x){snap();x.lk=!x.lk;commit()}break}
   case 'swap':if(pl.meal[i])openPick(i,null);break;
@@ -1987,7 +1986,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!$('#modal').hidden)closeM();
- if(e.key==='Enter'&&!e.isComposing&&e.target.id==='rq'){e.preventDefault();if(!e.target.value.trim())return;rqv=e.target.value;request(rqv);showBox()}
+ if(e.key==='Enter'&&!e.isComposing&&e.target.id==='rq'){e.preventDefault();if(!e.target.value.trim())return;rqv=e.target.value;request(rqv)}
 });
 
 function boot(data){
