@@ -26,6 +26,10 @@ input,select,textarea{font-size:16px;min-height:44px;border:1px solid var(--line
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
 .muted{color:var(--sub);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.txh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:22px 0 6px}
+.txh .sh{margin:0!important}
+.txh .mini{display:inline-flex;align-items:center;gap:6px;margin:0!important;padding:4px 12px!important;flex:none}
+.txb{margin:0 0 14px;padding:10px 12px;background:var(--soft);border-left:3px solid var(--acc);font-size:13px;line-height:1.75;white-space:pre-wrap;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -1637,12 +1641,13 @@ function mealCard(pl){
  const nut=r?'':'<p class="muted">「お弁当を作る」で作るか、リクエストに料理名を入れてください。</p>';
  const miss=lastMiss.length?`<div class="miss"><span>見つからなかった料理</span>${lastMiss.map(w=>`<button data-act="newdish" data-name="${esc(w)}">「${esc(w)}」を追加</button>`).join('')}</div>`:'';
  const tx=tmode&&r?outText(pl):'';
- const body=ed?`<div class="edn"><span>テキストで編集した内容を表示しています。元に戻すと、図や入れ替えがまた使えます</span><button class="txt" data-act="tmode">続けて編集</button><button class="txt" data-act="edreset">元に戻す</button></div><p class="edtx">${esc(unwrap(ed.text))}</p>`
+ const body=ed?`<div class="edn"><span>テキストで編集した内容を表示しています。元に戻すと、図や入れ替えがまた使えます</span><button class="txt" data-act="tmode">続けて編集</button><button class="txt" data-act="edreset">元に戻す</button></div><div class="txh"><p class="sh">コピーされる文章</p><button class="ol mini" data-act="copy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2.200"/></svg>コピー</button></div><p class="txb">${esc(unwrap(ed.text))}</p>`
   :`${r?boxPic(pl,r.ds):''}<ul class="items">${li}</ul><div class="cacts one"><button class="dash" data-act="addslot">＋ 品を追加</button></div>
  ${r?`<p class="sh">柄と飾り${TIP('deco')}</p><ul class="items">${decoList(pl)}</ul>`:''}${nut}`;
  return `<article class="meal on"><header><h2>お弁当${TIP('meal')}</h2><span class="hr">${r?`<button class="pen${tmode?' on':''}" data-act="tmode" aria-pressed="${tmode}" aria-label="${tmode?'テキスト編集を終える':'テキストで編集する'}">${tmode?CHK:PEN}</button>`:''}</span></header>
  ${tx?`<div class="pvw"><textarea class="pv" id="pv" rows="${tx.split('\n').length+1}" aria-label="お弁当のテキスト（編集できます）">${esc(tx)}</textarea></div>`:`${miss}
  ${body}
+ ${r&&!ed?`<div class="txh"><p class="sh">コピーされる文章</p><button class="ol mini" data-act="copy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2.200"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2.200"/></svg>コピー</button></div><p class="txb">${esc(unwrap(outText(pl)))}</p>`:''}
  <div class="acts cfoot dk"><button class="pri" data-act="copy"${r?'':' disabled'}>このお弁当をコピー</button><button class="ol" data-act="save"${r?'':' disabled'}>お弁当を保存</button><button class="txt" data-act="clear">クリア</button></div>`}</article>`;
 }
 const VIEWS={
@@ -1764,7 +1769,7 @@ function openGuide(){openM(`<div class="guide">
 <li><b>かわいさを決める</b><span><mark>いちご柄、ねこ柄、小悪魔柄</mark>など18種類の柄と、イメージカラーも探せる18色。包みや飾り、お箸の柄もそろいます。</span></li>
 <li><b>飲み物の持っていき方を選ぶ</b><span><mark>家で入れる水筒</mark>か、<mark>途中で買うペットボトル</mark>か。「なし」にもできます。</span></li>
 <li><b>お弁当を作る</b><span>頼まれたおかずは「リクエスト」に入れると固定されます。<mark>タップで入れ替え、鍵マークで固定</mark>できます。</span></li>
-<li><b>コピーして貼る</b><span>画面下の「お弁当をコピー」で、<mark>~~~で囲んだ文章</mark>がコピーされます。</span></li>
+<li><b>コピーして貼る</b><span>画面下の「お弁当をコピー」で、<mark>~~~で囲んだ文章</mark>がコピーされます。どんな文章になるかは、お弁当の下の「コピーされる文章」で見られます。</span></li>
 </ol>
 <p class="sh">もっと便利に</p>
 <ul class="glist">
