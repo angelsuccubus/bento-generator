@@ -26,6 +26,8 @@ input,select,textarea{font-size:16px;min-height:44px;border:1px solid var(--line
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
 .muted{color:var(--sub);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* スマホ：ページ全体は動かさず、中身だけをスクロールする（下のメニューが浮くのを防ぐ） */
+@media(max-width:899px){html{height:100%;overflow:hidden!important}body{height:100%;height:100dvh;box-sizing:border-box;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}body.lock{position:static!important}body.lock,body:has(>.modal:not([hidden])){overflow:hidden!important}}
 .txh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:22px 0 6px}
 .txh .sh{margin:0!important}
 .txh .mini{display:inline-flex;align-items:center;gap:6px;margin:0!important;padding:4px 12px!important;flex:none}
@@ -844,6 +846,9 @@ html,body{background:var(--band)!important}
 </style>
 <script>
 {
+const MB=matchMedia('(max-width:899px)'),sBox=()=>MB.matches?document.body:document.scrollingElement;
+/* キーボードを閉じたあとに、ページ全体がずれたままになるのを戻す */
+addEventListener('focusout',()=>setTimeout(()=>{if(MB.matches&&window.scrollY)window.scrollTo(0,0)},80));
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
@@ -1731,7 +1736,7 @@ function dlist(){
 
 /* ---------- モーダル ---------- */
 let lockY=0;
-function lockScroll(on){const b=document.body;if(on){if(b.classList.contains('lock'))return;lockY=window.scrollY;b.style.top=-lockY+'px';b.classList.add('lock')}else{if(!b.classList.contains('lock'))return;b.classList.remove('lock');b.style.top='';window.scrollTo(0,lockY)}}
+function lockScroll(on){const b=document.body;if(on){if(b.classList.contains('lock'))return;lockY=sBox().scrollTop;b.style.top=-lockY+'px';b.classList.add('lock')}else{if(!b.classList.contains('lock'))return;b.classList.remove('lock');b.style.top='';sBox().scrollTo(0,lockY)}}
 function openM(h,full){$('#mbody').innerHTML=h;$('#modal').classList.toggle('full',full===true);$('#modal').classList.toggle('sheet',full==='sheet');$('#modal').hidden=false;lockScroll(true);$('.mbox').scrollTop=0}
 function openPrivacy(){openM(`<div class="guide">
 <h3 class="gt">プライバシーポリシー</h3>
@@ -1863,7 +1868,7 @@ function doImport(txt){
  else (Array.isArray(o.custom)?o.custom:[]).forEach(raw=>{const n=normDish(raw),ex=S.custom.find(x=>x.id===n.id);if(ex&&ex.name===n.name)return;if(ex){const old=n.id;n.id='u'+uid();idmap[old]=n.id}S.custom.push(n)});
  rebuild();
  ps.forEach(p=>{const n=normPlot(p);n.id=uid();n.meal.forEach(x=>{if(idmap[x.id])x.id=idmap[x.id]});n.meal=n.meal.filter(x=>DM.has(x.id));while(S.plots.some(x=>x.name===n.name))n.name+='（読み込み）';S.plots.push(n);S.cur=n.id;if(!n.meal.length)fill()});
- tab='bento';commit();window.scrollTo(0,0);toast(fromK?`${ps.length}件のプロットとキャラを引き継ぎました`:`${ps.length}件のプロットを読み込みました`);
+ tab='bento';commit();sBox().scrollTo(0,0);toast(fromK?`${ps.length}件のプロットとキャラを引き継ぎました`:`${ps.length}件のプロットを読み込みました`);
 }
 function openPlot(mode){
  ctx={pmode:mode};const pl=P();
@@ -1919,7 +1924,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act],[data-tab]');
  if(!b)return;
  if(b.dataset.act==='tip'){e.preventDefault();e.stopPropagation();showTip(b);return}
- if(b.dataset.tab){tab=b.dataset.tab;render();window.scrollTo(0,0);return}
+ if(b.dataset.tab){tab=b.dataset.tab;render();sBox().scrollTo(0,0);return}
  const a=b.dataset.act,i=+b.dataset.i,id=b.dataset.id,pl=P();
  switch(a){
   case 'mclose':closeM();break;
