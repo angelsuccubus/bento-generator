@@ -843,6 +843,8 @@ html,body{background:var(--band)!important}
 .bxw .taph{margin:12px 0 8px}
 .again{margin:0 0 14px}
 .sw.dr{border-radius:50%}
+/* 点線の枠：iPhoneでも左右が消えないように、背景で描く */
+button.dash{border:0!important;background:linear-gradient(90deg,var(--acc) 0 30%,transparent 30% 70%,var(--acc) 70%) 0 0/9px 1px round no-repeat,linear-gradient(90deg,var(--acc) 0 30%,transparent 30% 70%,var(--acc) 70%) 0 100%/9px 1px round no-repeat,linear-gradient(180deg,var(--acc) 0 30%,transparent 30% 70%,var(--acc) 70%) 0 0/1px 9px no-repeat round,linear-gradient(180deg,var(--acc) 0 30%,transparent 30% 70%,var(--acc) 70%) 100% 0/1px 9px no-repeat round!important}
 /* ふきだしに、候補を選ぶ画面（.pk）のすき間が混ざらないように */
 .hb.pk{display:block}
 </style>
